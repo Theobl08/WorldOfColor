@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.blockentity.BannerRenderer;
 import net.minecraft.client.renderer.blockentity.DecoratedPotRenderer;
 import net.minecraft.client.renderer.entity.BoatRenderer;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ItemFrameRenderer;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.fog.environment.FogEnvironment;
@@ -52,7 +51,6 @@ import net.theobl.worldofcolor.block.entity.DyedWaterCauldronBlockEntity;
 import net.theobl.worldofcolor.block.entity.DyedWaterLiquidBlockEntity;
 import net.theobl.worldofcolor.block.entity.ModBlockEntityType;
 import net.theobl.worldofcolor.client.model.geom.ModModelLayers;
-import net.theobl.worldofcolor.client.renderer.ModSpriteId;
 import net.theobl.worldofcolor.client.renderer.blockentity.ColoredBannerRenderer;
 import net.theobl.worldofcolor.client.renderer.blockentity.ColoredDecoratedPotRenderer;
 import net.theobl.worldofcolor.client.renderer.blockentity.DyedWaterCauldronRenderer;
@@ -78,13 +76,6 @@ public class WorldOfColorClient {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         // Some client setup code
-        for (DyeColor color : ModUtil.COLORS) {
-            EntityRenderers.register(ModEntityType.COLORED_BOATS.pick(color).get(), context -> new BoatRenderer(context, ModModelLayers.COLORED_BOATS.pick(color)));
-            EntityRenderers.register(ModEntityType.COLORED_CHEST_BOATS.pick(color).get(), context -> new BoatRenderer(context, ModModelLayers.COLORED_CHEST_BOATS.pick(color)));
-            EntityRenderers.register(ModEntityType.COLORED_ITEM_FRAMES.pick(color).get(), ItemFrameRenderer::new);
-            EntityRenderers.register(ModEntityType.COLORED_GLOW_ITEM_FRAMES.pick(color).get(), ItemFrameRenderer::new);
-        }
-        ModSpriteId.bootstrap();
     }
 
     @SubscribeEvent
@@ -95,6 +86,12 @@ public class WorldOfColorClient {
 
     @SubscribeEvent
     public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        for (DyeColor color : ModUtil.COLORS) {
+            event.registerEntityRenderer(ModEntityType.COLORED_BOATS.pick(color).get(), context -> new BoatRenderer(context, ModModelLayers.COLORED_BOATS.pick(color)));
+            event.registerEntityRenderer(ModEntityType.COLORED_CHEST_BOATS.pick(color).get(), context -> new BoatRenderer(context, ModModelLayers.COLORED_CHEST_BOATS.pick(color)));
+            event.registerEntityRenderer(ModEntityType.COLORED_ITEM_FRAMES.pick(color).get(), ItemFrameRenderer::new);
+            event.registerEntityRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.pick(color).get(), ItemFrameRenderer::new);
+        }
         event.registerEntityRenderer(ModEntityType.RGB_CUSHION.get(), RgbCushionRenderer::new);
         event.registerEntityRenderer(ModEntityType.MISSINGNO_CUSHION.get(), MissingnoCushionRenderer::new);
 

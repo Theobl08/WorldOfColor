@@ -15,8 +15,4 @@ public class ModSpriteId {
             .map(color -> CHEST_MAPPER.apply(WorldOfColor.asResource("copper_" + color + "_right")));
     public static final SpriteId RGB_SHULKER_LOCATION = SHULKER_MAPPER.apply(WorldOfColor.asResource("shulker_rgb"));
     public static final SpriteId BANNER_RGB = BANNER_MAPPER.apply(WorldOfColor.asResource("rgb"));
-
-    public static void bootstrap() {
-
-    }
 }
