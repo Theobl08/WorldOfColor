@@ -91,6 +91,10 @@ public class ModItems {
             createSimpleColored("item_frame"),
             (name, color) -> ITEMS.registerItem(name,p -> new ItemFrameItem(ModEntityType.COLORED_ITEM_FRAMES.pick(color).get(), p))
     );
+    public static final ColorCollection<DeferredItem<Item>> COLORED_GLOW_ITEM_FRAMES = ColorCollectionUtil.register(
+            createSimpleColored("glow_item_frame"),
+            (name, color) -> ITEMS.registerItem(name, p -> new ItemFrameItem(ModEntityType.COLORED_GLOW_ITEM_FRAMES.pick(color).get(), p))
+    );
     public static final DeferredItem<Item> DYED_WATER_BUCKET = ITEMS.registerItem(
             "dyed_water_bucket",
             p -> new DyedWaterBucketItem(ModFluids.DYED_WATER.get(), p),

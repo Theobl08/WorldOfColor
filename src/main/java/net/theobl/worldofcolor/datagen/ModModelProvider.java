@@ -1,14 +1,18 @@
 package net.theobl.worldofcolor.datagen;
 
+import com.mojang.serialization.JsonOps;
 import net.minecraft.client.color.item.Dye;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Holder;
 import net.minecraft.data.BlockFamily;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.biome.OverworldBiomes;
 import net.minecraft.references.BlockItemIds;
@@ -30,14 +34,17 @@ import net.theobl.worldofcolor.util.ColorCollectionUtil;
 import net.theobl.worldofcolor.util.ModUtil;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 public class ModModelProvider extends ModelProvider {
+    private final PackOutput.PathProvider blockStatePathProvider;
     ///Pre-1.21 uncraftable {@link net.minecraft.world.item.alchemy.Potion} color
     private static final int EMPTY_COLOR = 16253176;
     private static final ColorCollection<Identifier> COLORED_COPPER_CHESTS_TEXTURES = ColorCollection.NAMES
             .map(color -> WorldOfColor.asResource("copper_" + color));
     public ModModelProvider(PackOutput output) {
         super(output, WorldOfColor.MODID);
+        this.blockStatePathProvider = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "blockstates");
     }
 
     @Override
@@ -152,6 +159,7 @@ public class ModModelProvider extends ModelProvider {
         ModItems.COLORED_BOATS.forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
         ModItems.COLORED_CHEST_BOATS.forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
         ModItems.COLORED_ITEM_FRAMES.forEach(coloredBlockModels::createItemFrame);
+        ModItems.COLORED_GLOW_ITEM_FRAMES.forEach(coloredBlockModels::createItemFrame);
         ModItems.COLORED_POTATO_PEELS.forEach(item -> itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
         itemModels.generateFlatItem(ModItems.RGB_CUSHION.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.RGB_DYE.get(), ModelTemplates.FLAT_ITEM);
@@ -174,5 +182,16 @@ public class ModModelProvider extends ModelProvider {
                 ItemModelGenerators.BLANK_LAYER,
                 new Dye(ARGB.opaque(OverworldBiomes.NORMAL_WATER_COLOR))));
         itemModels.generateFlatItem(ModItems.RGB_WATER_BUCKET.get(), ModelTemplates.FLAT_ITEM);
+    }
+
+    @Override
+    public CompletableFuture<?> run(CachedOutput cache) {
+        ModItems.COLORED_GLOW_ITEM_FRAMES.forEach(item -> DataProvider.saveStable(
+                cache,
+                BlockStateModelDispatcher.CODEC,
+                ColoredBlockModelGenerators.itemFrameBlockState(item),
+                blockStatePathProvider.json(item.getId()))
+        );
+        return super.run(cache);
     }
 }

@@ -5,6 +5,7 @@ import net.minecraft.client.resources.model.BlockStateDefinitions;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.theobl.worldofcolor.client.resources.model.ModBlockStateDefinitions;
@@ -21,8 +22,10 @@ import java.util.function.Function;
 public abstract class BlockStateDefinitionsMixin {
     @Inject(method = "definitionLocationToBlockStateMapper", at = @At("RETURN"))
     private static void addColoredItemFrames(CallbackInfoReturnable<Function<Identifier, StateDefinition<Block, BlockState>>> cir, @Local(name = "result") Map<Identifier, StateDefinition<Block, BlockState>> result) {
+//        ColorCollection.zipApply(ModBlockStateDefinitions.COLORED_ITEM_FRAME_LOCATION, ModBlockStateDefinitions.COLORED_ITEM_FRAME_FAKE_DEFINITION, result::put);
         for(DyeColor color : ModUtil.COLORS) {
             result.put(ModBlockStateDefinitions.COLORED_ITEM_FRAME_LOCATION.pick(color), ModBlockStateDefinitions.COLORED_ITEM_FRAME_FAKE_DEFINITION.pick(color));
+            result.put(ModBlockStateDefinitions.COLORED_GLOW_ITEM_FRAME_LOCATION.pick(color), ModBlockStateDefinitions.COLORED_GLOW_ITEM_FRAME_FAKE_DEFINITION.pick(color));
         }
     }
 }

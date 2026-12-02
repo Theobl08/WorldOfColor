@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "worldofcolor:magenta_item_frame",
+    "minecraft:glow_ink_sac"
+  ],
+  "result": {
+    "id": "worldofcolor:magenta_glow_item_frame"
+  }
+}

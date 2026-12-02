@@ -15,6 +15,22 @@
     "worldofcolor:brown_item_frame",
     "worldofcolor:green_item_frame",
     "worldofcolor:red_item_frame",
-    "worldofcolor:black_item_frame"
+    "worldofcolor:black_item_frame",
+    "worldofcolor:white_glow_item_frame",
+    "worldofcolor:orange_glow_item_frame",
+    "worldofcolor:magenta_glow_item_frame",
+    "worldofcolor:light_blue_glow_item_frame",
+    "worldofcolor:yellow_glow_item_frame",
+    "worldofcolor:lime_glow_item_frame",
+    "worldofcolor:pink_glow_item_frame",
+    "worldofcolor:gray_glow_item_frame",
+    "worldofcolor:light_gray_glow_item_frame",
+    "worldofcolor:cyan_glow_item_frame",
+    "worldofcolor:purple_glow_item_frame",
+    "worldofcolor:blue_glow_item_frame",
+    "worldofcolor:brown_glow_item_frame",
+    "worldofcolor:green_glow_item_frame",
+    "worldofcolor:red_glow_item_frame",
+    "worldofcolor:black_glow_item_frame"
   ]
 }

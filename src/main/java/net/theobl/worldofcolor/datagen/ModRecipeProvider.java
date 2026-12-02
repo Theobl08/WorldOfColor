@@ -140,6 +140,14 @@ public class ModRecipeProvider extends RecipeProvider {
         colorWithDye(ModItems.COLORED_ITEM_FRAMES, Items.ITEM_FRAME, "item_frame_dye", RecipeCategory.DECORATIONS);
         colorWithDye(ModBlocks.COLORED_POTATO_PEELS_BLOCK, null, "potato_peels_block_dye", RecipeCategory.MISC);
         colorWithDye(ModItems.COLORED_POTATO_PEELS, Items.POTATO, "potato_peels_dye", RecipeCategory.MISC);
+        ColorCollection.zipApply(ModItems.COLORED_ITEM_FRAMES, ModItems.COLORED_GLOW_ITEM_FRAMES, (itemFrame, glowItemFrame) ->
+            this.shapeless(RecipeCategory.DECORATIONS, glowItemFrame)
+                    .requires(itemFrame)
+                    .requires(Items.GLOW_INK_SAC)
+                    .unlockedBy(getHasName(itemFrame), this.has(itemFrame))
+                    .unlockedBy("has_glow_ink_sac", this.has(Items.GLOW_INK_SAC))
+                    .save(this.output)
+        );
 
         for (DyeColor color : COLORS) {
             nineBlockStorageRecipes(

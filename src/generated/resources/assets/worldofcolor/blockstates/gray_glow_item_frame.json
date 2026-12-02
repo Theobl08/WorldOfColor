@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "map=false": {
+      "model": "worldofcolor:block/gray_glow_item_frame"
+    },
+    "map=true": {
+      "model": "worldofcolor:block/gray_glow_item_frame_map"
+    }
+  }
+}

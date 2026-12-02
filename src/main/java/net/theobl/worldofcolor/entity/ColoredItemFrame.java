@@ -10,14 +10,18 @@ import net.minecraft.world.level.Level;
 import net.theobl.worldofcolor.item.ModItems;
 
 public class ColoredItemFrame extends ItemFrame {
-    private final DyeColor color;
+    protected final DyeColor color;
     public ColoredItemFrame(EntityType<? extends ItemFrame> entityType, Level level, DyeColor color) {
         super(entityType, level);
         this.color = color;
     }
 
     public ColoredItemFrame(Level level, BlockPos pos, Direction facingDirection, DyeColor color) {
-        super(ModEntityType.COLORED_ITEM_FRAMES.pick(color).get(), level, pos, facingDirection);
+        this(ModEntityType.COLORED_ITEM_FRAMES.pick(color).get(), level, pos, facingDirection, color);
+    }
+
+    public ColoredItemFrame(EntityType<? extends ItemFrame> type, Level level, BlockPos pos, Direction facingDirection, DyeColor color) {
+        super(type, level, pos, facingDirection);
         this.color = color;
     }
 

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "map=false": {
+      "model": "worldofcolor:block/lime_glow_item_frame"
+    },
+    "map=true": {
+      "model": "worldofcolor:block/lime_glow_item_frame_map"
+    }
+  }
+}

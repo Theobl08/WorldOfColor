@@ -13,6 +13,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.HangingEntityItem;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.theobl.worldofcolor.entity.ColoredGlowItemFrame;
 import net.theobl.worldofcolor.entity.ColoredItemFrame;
 import net.theobl.worldofcolor.entity.ModEntityType;
 import net.theobl.worldofcolor.util.ModUtil;
@@ -37,6 +38,9 @@ public abstract class HangingEntityItemMixin {
             if(this.type == ModEntityType.COLORED_ITEM_FRAMES.pick(color).get()) {
                 return false; // We want to continue on the "useOn" method, and when this boolean is true, the method is over
             }
+            else if(this.type == ModEntityType.COLORED_GLOW_ITEM_FRAMES.pick(color).get()) {
+                return false; // We want to continue on the "useOn" method, and when this boolean is true, the method is over
+            }
         }
         return original;
     }
@@ -50,6 +54,9 @@ public abstract class HangingEntityItemMixin {
         for (DyeColor color : ModUtil.COLORS) {
             if(this.type == ModEntityType.COLORED_ITEM_FRAMES.pick(color).get()) {
                 return new ColoredItemFrame(level, blockPos, clickedFace, color);
+            }
+            else if(this.type == ModEntityType.COLORED_GLOW_ITEM_FRAMES.pick(color).get()) {
+                return new ColoredGlowItemFrame(level, blockPos, clickedFace, color);
             }
         }
         return entity;

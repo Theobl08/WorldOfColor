@@ -7,6 +7,7 @@ import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher;
 import net.minecraft.client.renderer.blockentity.BannerRenderer;
 import net.minecraft.client.renderer.blockentity.ShulkerBoxRenderer;
 import net.minecraft.client.renderer.item.ItemModel;
@@ -15,12 +16,15 @@ import net.minecraft.client.renderer.special.ShulkerBoxSpecialRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Util;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.theobl.worldofcolor.WorldOfColor;
@@ -29,7 +33,9 @@ import net.theobl.worldofcolor.client.renderer.special.ColoredBannerSpecialRende
 import net.theobl.worldofcolor.item.ModItems;
 import org.joml.Vector3f;
 
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import static net.minecraft.client.data.models.model.TextureMapping.getBlockTexture;
 
@@ -311,6 +317,23 @@ public class ColoredBlockModelGenerators extends BlockModelGenerators {
                         .put(TextureSlot.BACK, new Material(itemFrame.getId().withPrefix("block/"))),
                 this.modelOutput);
         this.registerSimpleFlatItemModel(itemFrame.get());
+    }
+
+    public static BlockStateModelDispatcher itemFrameBlockState(DeferredItem<Item> itemFrame) {
+        var model = itemFrame.getId().withPrefix("block/");
+        var mapModel = itemFrame.getId().withPrefix("block/").withSuffix("_map");
+        return new BlockStateModelDispatcher(
+                Optional.of(
+                        new BlockStateModelDispatcher.SimpleModelSelectors(Util.make(
+                                new HashMap<>(),
+                                map -> {
+                                    map.put(new Property.Value<>(BlockStateProperties.MAP, false).toString(), plainVariant(model).toUnbaked());
+                                    map.put(new Property.Value<>(BlockStateProperties.MAP, true).toString(), plainVariant(mapModel).toUnbaked());
+                                }
+                        ))
+                ),
+                Optional.empty()
+        );
     }
 
     //DeferredHolders variants

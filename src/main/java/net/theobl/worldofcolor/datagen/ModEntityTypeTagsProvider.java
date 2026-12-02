@@ -27,6 +27,6 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
     protected void addTags(HolderLookup.Provider provider) {
         tag(EntityTypeTags.BOAT).addAll(ModEntityType.COLORED_BOATS);
         tag(Tags.EntityTypes.BOATS).addAll(ModEntityType.COLORED_CHEST_BOATS);
-        tag(Tags.EntityTypes.ITEM_FRAMES).addAll(ModEntityType.COLORED_ITEM_FRAMES);
+        tag(Tags.EntityTypes.ITEM_FRAMES).addAll(ModEntityType.COLORED_ITEM_FRAMES).addAll(ModEntityType.COLORED_GLOW_ITEM_FRAMES);
     }
 }

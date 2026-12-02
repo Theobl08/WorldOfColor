@@ -13,10 +13,14 @@ import net.theobl.worldofcolor.WorldOfColor;
 public class ModBlockStateDefinitions {
     public static final ColorCollection<StateDefinition<Block, BlockState>> COLORED_ITEM_FRAME_FAKE_DEFINITION = ColorCollection.NAMES
             .map(color -> new StateDefinition.Builder<Block, BlockState>(Blocks.AIR).add(BlockStateProperties.MAP).create(Block::defaultBlockState, BlockState::new));
+    public static final ColorCollection<StateDefinition<Block, BlockState>> COLORED_GLOW_ITEM_FRAME_FAKE_DEFINITION = ColorCollection.NAMES
+            .map(color -> new StateDefinition.Builder<Block, BlockState>(Blocks.AIR).add(BlockStateProperties.MAP).create(Block::defaultBlockState, BlockState::new));
+    public static final ColorCollection<Identifier> COLORED_GLOW_ITEM_FRAME_LOCATION = ColorCollection.NAMES
+            .map(color -> WorldOfColor.asResource(color + "_glow_item_frame"));
     public static final ColorCollection<Identifier> COLORED_ITEM_FRAME_LOCATION = ColorCollection.NAMES
             .map(color -> WorldOfColor.asResource(color + "_item_frame"));
 
-    public static BlockState getItemFrameFakeState(DyeColor color, boolean map) {
-        return COLORED_ITEM_FRAME_FAKE_DEFINITION.pick(color).any().setValue(BlockStateProperties.MAP, map);
+    public static BlockState getItemFrameFakeState(DyeColor color, boolean isGlowing, boolean map) {
+        return (isGlowing ? COLORED_GLOW_ITEM_FRAME_FAKE_DEFINITION.pick(color) : COLORED_ITEM_FRAME_FAKE_DEFINITION.pick(color)).any().setValue(BlockStateProperties.MAP, map);
     }
 }

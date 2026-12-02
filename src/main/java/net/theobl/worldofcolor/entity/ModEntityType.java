@@ -51,6 +51,16 @@ public class ModEntityType {
                     .clientTrackingRange(10)
                     .updateInterval(Integer.MAX_VALUE)
     );
+    public static final ColorCollection<DeferredHolder<EntityType<?>, EntityType<ColoredGlowItemFrame>>> COLORED_GLOW_ITEM_FRAMES = registerColored(
+            "glow_item_frame",
+            ModEntityType::glowItemFrameFactory,
+            MobCategory.MISC,
+            b -> b.noLootTable()
+                    .sized(0.5F, 0.5F)
+                    .eyeHeight(0.0F)
+                    .clientTrackingRange(10)
+                    .updateInterval(Integer.MAX_VALUE)
+    );
 
     public static final DeferredHolder<EntityType<?>, EntityType<Cushion>> RGB_CUSHION = ENTITY_TYPES.registerEntityType(
             "rgb_cushion",
@@ -83,6 +93,10 @@ public class ModEntityType {
 
     private static EntityType.EntityFactory<ColoredItemFrame> itemFrameFactory(DyeColor color) {
         return (itemFrame, level) -> new ColoredItemFrame(itemFrame, level, color);
+    }
+
+    private static EntityType.EntityFactory<ColoredGlowItemFrame> glowItemFrameFactory(DyeColor color) {
+        return (itemFrame, level) -> new ColoredGlowItemFrame(itemFrame, level, color);
     }
 
     private static ColorCollection<String> createSimpleColored(String baseName) {

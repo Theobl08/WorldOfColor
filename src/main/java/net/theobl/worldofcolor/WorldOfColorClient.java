@@ -82,6 +82,7 @@ public class WorldOfColorClient {
             EntityRenderers.register(ModEntityType.COLORED_BOATS.pick(color).get(), context -> new BoatRenderer(context, ModModelLayers.COLORED_BOATS.pick(color)));
             EntityRenderers.register(ModEntityType.COLORED_CHEST_BOATS.pick(color).get(), context -> new BoatRenderer(context, ModModelLayers.COLORED_CHEST_BOATS.pick(color)));
             EntityRenderers.register(ModEntityType.COLORED_ITEM_FRAMES.pick(color).get(), ItemFrameRenderer::new);
+            EntityRenderers.register(ModEntityType.COLORED_GLOW_ITEM_FRAMES.pick(color).get(), ItemFrameRenderer::new);
         }
         ModSpriteId.bootstrap();
     }

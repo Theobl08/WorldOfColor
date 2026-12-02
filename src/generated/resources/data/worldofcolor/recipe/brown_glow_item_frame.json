@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "worldofcolor:brown_item_frame",
+    "minecraft:glow_ink_sac"
+  ],
+  "result": {
+    "id": "worldofcolor:brown_glow_item_frame"
+  }
+}
