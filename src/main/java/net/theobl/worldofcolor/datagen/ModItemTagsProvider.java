@@ -43,6 +43,7 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         this.copy(BlockItemTags.WOOL);
+        this.copy(BlockItemTags.WOOL_STAIRS);
         this.copy(BlockItemTags.WOOL_CARPETS);
         this.copy(BlockItemTags.SAPLINGS);
         this.copy(BlockItemTags.LEAVES);
@@ -82,6 +83,9 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
         this.tag(ItemTags.BANNERS).add(ModItems.RGB_BANNER);
         this.copy(BlockItemTags.SHULKER_BOXES);
         this.tag(Tags.Items.SHULKER_BOXES).add(ModItems.RGB_SHULKER_BOX).add(ModItems.MISSINGNO_SHULKER_BOX);
+        this.copy(BlockItemTags.CONCRETE);
+        this.copy(BlockItemTags.CONCRETE_STAIRS);
+        this.copy(BlockItemTags.CONCRETE_SLABS);
         this.copy(BlockItemTags.CONCRETE_POWDERS);
         this.tag(Tags.Items.CONCRETE_POWDERS).add(ModBlocks.RGB_CONCRETE_POWDER.asItem().builtInRegistryHolder().key()).add(ModBlocks.MISSINGNO_CONCRETE_POWDER.asItem().builtInRegistryHolder().key());
 
@@ -91,6 +95,7 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
         this.copy(Tags.BlockItems.STORAGE_BLOCKS_SLIME);
         this.copy(Tags.BlockItems.CONCRETES);
         this.copy(Tags.BlockItems.GLAZED_TERRACOTTAS);
+        this.copy(BlockItemTags.GLAZED_TERRACOTTA);
         this.copy(Tags.BlockItems.GLASS_BLOCKS_CHEAP);
         this.copy(Tags.BlockItems.GLASS_PANES);
         this.copy(Tags.BlockItems.GLASS_BLOCKS_COLORLESS);

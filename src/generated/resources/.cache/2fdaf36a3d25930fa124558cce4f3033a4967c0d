@@ -1,4 +1,4 @@
-// 26.3	2026-11-13T00:37:16.1653316	worldofcolor-global/Tags for minecraft:block mod id worldofcolor
+// 26.3	2026-12-03T12:07:05.7200786	worldofcolor-global/Tags for minecraft:block mod id worldofcolor
 db245252eb0be16ddfea2e7c10c1b2c19fc2734b data/c/tags/block/concretes.json
 3d6c0b035c67e9cd0ddbf4a707ff7bcd3291dd4f data/c/tags/block/dyed/black.json
 3fc255a89a05737990876711691e7477845dfbe0 data/c/tags/block/dyed/blue.json
@@ -29,17 +29,22 @@ b2ec1e1fc18c9dc0ac99b8f1c8d2311338b48c51 data/c/tags/block/stripped_woods.json
 1fa716b8a515b795c185aaf44ea037241cb1b22e data/minecraft/tags/block/bars.json
 8530180cc6d1bf8c892810ba6f95f902e2687a28 data/minecraft/tags/block/beds.json
 c4c6fc1f01ba8edd049865dc43ddbc84bd0dc6b6 data/minecraft/tags/block/bee_attractive.json
+cef58e7d32c37d925fb95e35a05e28ad709efc7d data/minecraft/tags/block/blocks_motion_no_leaves.json
 003a5f2a38491f3008cfb498f7c7cf8b5d6d4a91 data/minecraft/tags/block/candles.json
 d79174c3fb771a8b4e12200b1ee8a5a0fc60bb2d data/minecraft/tags/block/candle_cakes.json
 854c127296e15e333b04c035c4ac76bacc07d378 data/minecraft/tags/block/cauldrons.json
 1faef4e7326419d07dbcad3cbe8b7f5af0d930fc data/minecraft/tags/block/ceiling_hanging_signs.json
 0176c46665ce1206462fc4b94b600157020827d7 data/minecraft/tags/block/chains.json
+db245252eb0be16ddfea2e7c10c1b2c19fc2734b data/minecraft/tags/block/concrete.json
 0b220826d89647f5e377b0df732396ff1f4c9d35 data/minecraft/tags/block/concrete_powders.json
+ad5acbae353cca76b84217b1843a0e0ab1e987ea data/minecraft/tags/block/concrete_slabs.json
+96dba44f7b9bd0d95c948f31b95dc377a149d13d data/minecraft/tags/block/concrete_stairs.json
 3180cf7b84a3cb5c0c21c2c95425ba6abc360973 data/minecraft/tags/block/copper_chests.json
 c4e0f1d02fe632b70e8ca9ca538e652b890c0df6 data/minecraft/tags/block/copper_golem_statues.json
 3b6aad40c7748b760ec5e4baa8c6fce14b0c0a78 data/minecraft/tags/block/doors.json
 980cbcedf631b76124da987c44a2b5e21c0112c8 data/minecraft/tags/block/fence_gates.json
 3924740996d1ca08839e030ec2540e452a4fe641 data/minecraft/tags/block/flower_pots.json
+26ef31713fe1ba06fc43a5fe457083838a35907a data/minecraft/tags/block/glazed_terracotta.json
 10fdf41cadf23d927824d150b180a774d462f1d7 data/minecraft/tags/block/impermeable.json
 b9a95ecc99790fada9ae0c3945900d4a82bf6555 data/minecraft/tags/block/lanterns.json
 81b55c757690b809acdb2ce5c1681870ab39c745 data/minecraft/tags/block/leaves.json
@@ -69,6 +74,8 @@ cadfc76e158fa1911976d27920b0b4e73cd56df0 data/minecraft/tags/block/wooden_stairs
 d56ae295b06da18d89c9d85510457833c3169f96 data/minecraft/tags/block/wooden_trapdoors.json
 4bdd1e3aa9a9aeae77e5f49c2337d9563e5d1382 data/minecraft/tags/block/wool.json
 4c39a9bade32aa4fd1ba367e875e40c6833deb59 data/minecraft/tags/block/wool_carpets.json
+e066634078dbe9235ae0bc4302269263ad967ab1 data/minecraft/tags/block/wool_slabs.json
+c9e93f72fa352b832631df92c35ab3b5b792c8e3 data/minecraft/tags/block/wool_stairs.json
 3faff778a191beab0892f3e534222b8a98a4ecd0 data/worldofcolor/tags/block/black_logs.json
 c1de68176301ed3900150a3f139338217b7c2fda data/worldofcolor/tags/block/blue_logs.json
 adc75c57d6cee723479cb06625d3df86a5ff2c41 data/worldofcolor/tags/block/brown_logs.json

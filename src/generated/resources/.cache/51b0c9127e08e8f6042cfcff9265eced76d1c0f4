@@ -1,4 +1,4 @@
-// 26.3	2026-11-13T00:37:16.1653316	worldofcolor-global/Tags for minecraft:item mod id worldofcolor
+// 26.3	2026-12-03T11:26:55.9903747	worldofcolor-global/Tags for minecraft:item mod id worldofcolor
 db245252eb0be16ddfea2e7c10c1b2c19fc2734b data/c/tags/item/concretes.json
 0b220826d89647f5e377b0df732396ff1f4c9d35 data/c/tags/item/concrete_powders.json
 a1ef82cc6d6804e7a7a65800c859abbae4d821e9 data/c/tags/item/dyed/black.json
@@ -37,12 +37,16 @@ be430eb53879c08fe5ae5105bacbb1a2c9f23bcf data/minecraft/tags/item/boats.json
 003a5f2a38491f3008cfb498f7c7cf8b5d6d4a91 data/minecraft/tags/item/candles.json
 0176c46665ce1206462fc4b94b600157020827d7 data/minecraft/tags/item/chains.json
 2b2266bbc14ae908a4965add2f4c5aa104f94577 data/minecraft/tags/item/chest_boats.json
+db245252eb0be16ddfea2e7c10c1b2c19fc2734b data/minecraft/tags/item/concrete.json
 0b220826d89647f5e377b0df732396ff1f4c9d35 data/minecraft/tags/item/concrete_powders.json
+ad5acbae353cca76b84217b1843a0e0ab1e987ea data/minecraft/tags/item/concrete_slabs.json
+96dba44f7b9bd0d95c948f31b95dc377a149d13d data/minecraft/tags/item/concrete_stairs.json
 3180cf7b84a3cb5c0c21c2c95425ba6abc360973 data/minecraft/tags/item/copper_chests.json
 c4e0f1d02fe632b70e8ca9ca538e652b890c0df6 data/minecraft/tags/item/copper_golem_statues.json
 1591386911b8be3f5c7c6a39ef1d8d3653f1f520 data/minecraft/tags/item/cushions.json
 3b6aad40c7748b760ec5e4baa8c6fce14b0c0a78 data/minecraft/tags/item/doors.json
 980cbcedf631b76124da987c44a2b5e21c0112c8 data/minecraft/tags/item/fence_gates.json
+26ef31713fe1ba06fc43a5fe457083838a35907a data/minecraft/tags/item/glazed_terracotta.json
 1faef4e7326419d07dbcad3cbe8b7f5af0d930fc data/minecraft/tags/item/hanging_signs.json
 73c2dac1d9d6c5e244b73b74098ce570f9ce0471 data/minecraft/tags/item/harnesses.json
 b9a95ecc99790fada9ae0c3945900d4a82bf6555 data/minecraft/tags/item/lanterns.json
@@ -69,6 +73,8 @@ cadfc76e158fa1911976d27920b0b4e73cd56df0 data/minecraft/tags/item/wooden_stairs.
 d56ae295b06da18d89c9d85510457833c3169f96 data/minecraft/tags/item/wooden_trapdoors.json
 4bdd1e3aa9a9aeae77e5f49c2337d9563e5d1382 data/minecraft/tags/item/wool.json
 4c39a9bade32aa4fd1ba367e875e40c6833deb59 data/minecraft/tags/item/wool_carpets.json
+e066634078dbe9235ae0bc4302269263ad967ab1 data/minecraft/tags/item/wool_slabs.json
+c9e93f72fa352b832631df92c35ab3b5b792c8e3 data/minecraft/tags/item/wool_stairs.json
 3faff778a191beab0892f3e534222b8a98a4ecd0 data/worldofcolor/tags/item/black_logs.json
 c1de68176301ed3900150a3f139338217b7c2fda data/worldofcolor/tags/item/blue_logs.json
 adc75c57d6cee723479cb06625d3df86a5ff2c41 data/worldofcolor/tags/item/brown_logs.json
