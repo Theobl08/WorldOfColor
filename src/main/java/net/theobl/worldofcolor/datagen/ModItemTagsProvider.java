@@ -44,6 +44,7 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
     protected void addTags(HolderLookup.Provider provider) {
         this.copy(BlockItemTags.WOOL);
         this.copy(BlockItemTags.WOOL_STAIRS);
+        this.copy(BlockItemTags.WOOL_SLABS);
         this.copy(BlockItemTags.WOOL_CARPETS);
         this.copy(BlockItemTags.SAPLINGS);
         this.copy(BlockItemTags.LEAVES);

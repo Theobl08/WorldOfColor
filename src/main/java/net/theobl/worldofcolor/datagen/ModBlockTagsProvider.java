@@ -121,8 +121,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.HARDENED_GLASS)
                 .addAll(ModBlocks.HARDENED_STAINED_GLASS)
                 .add(ModBlocks.HARDENED_GLASS_PANE)
+                .addAll(ModBlocks.HARDENED_STAINED_GLASS_PANE);
         this.tag(BlockTags.WOOL).addAll(ModBlocks.CLASSIC_WOOLS).add(ModBlocks.RGB_WOOL).add(ModBlocks.MISSINGNO_WOOL);
         this.tag(BlockItemTags.WOOL_STAIRS).add(ModBlocks.RGB_WOOL_STAIRS).add(ModBlocks.MISSINGNO_WOOL_STAIRS);
+        this.tag(BlockItemTags.WOOL_SLABS).add(ModBlocks.RGB_WOOL_SLAB).add(ModBlocks.MISSINGNO_WOOL_SLAB);
         this.tag(BlockTags.WOOL_CARPETS).addAll(ModBlocks.CLASSIC_CARPETS).add(ModBlocks.RGB_CARPET).add(ModBlocks.MISSINGNO_CARPET);
         this.tag(Tags.BlockItems.STRIPPED_LOGS).addAll(ModBlocks.COLORED_STRIPPED_LOGS);
         this.tag(Tags.BlockItems.STRIPPED_WOODS).addAll(ModBlocks.COLORED_STRIPPED_WOODS);
@@ -147,6 +149,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         this.tag(Tags.BlockItems.CONCRETES).add(ModBlocks.RGB_CONCRETE).add(ModBlocks.MISSINGNO_CONCRETE);
         this.tag(BlockItemTags.CONCRETE).add(ModBlocks.RGB_CONCRETE).add(ModBlocks.MISSINGNO_CONCRETE);
         this.tag(BlockItemTags.CONCRETE_STAIRS).add(ModBlocks.RGB_CONCRETE_STAIRS).add(ModBlocks.MISSINGNO_CONCRETE_STAIRS);
+        this.tag(BlockItemTags.CONCRETE_SLABS).add(ModBlocks.RGB_CONCRETE_SLAB).add(ModBlocks.MISSINGNO_CONCRETE_SLAB);
         this.tag(Tags.BlockItems.GLASS_BLOCKS_CHEAP).add(ModBlocks.RGB_STAINED_GLASS).add(ModBlocks.MISSINGNO_STAINED_GLASS).add(ModBlocks.HARDENED_GLASS).addAll(ModBlocks.HARDENED_STAINED_GLASS);
         this.tag(Tags.BlockItems.GLASS_PANES).add(ModBlocks.RGB_STAINED_GLASS_PANE).add(ModBlocks.MISSINGNO_STAINED_GLASS_PANE).addAll(ModBlocks.HARDENED_STAINED_GLASS_PANE).add(ModBlocks.HARDENED_GLASS_PANE);
         this.tag(Tags.BlockItems.GLASS_BLOCKS_COLORLESS).add(ModBlocks.HARDENED_GLASS);
