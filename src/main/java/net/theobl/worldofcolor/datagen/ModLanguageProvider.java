@@ -23,10 +23,14 @@ import net.theobl.worldofcolor.item.ModItems;
 import net.theobl.worldofcolor.tags.ModTags;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class ModLanguageProvider extends LanguageProvider {
+    List<String> translatedKeys = new ArrayList<>();
+
     public ModLanguageProvider(PackOutput output) {
         super(output, WorldOfColor.MODID, "en_us");
     }
@@ -36,6 +40,8 @@ public class ModLanguageProvider extends LanguageProvider {
         addCreativeModeTab(ModCreativeModeTabs.MAIN_TAB, "World of Color");
         addCreativeModeTab(ModCreativeModeTabs.RGB_TAB, "RGB Blocks");
         add("config.jade.plugin_worldofcolor.dyed_water_cauldron", "Dyed Water Cauldron Water Color");
+        ColorCollection.zipApply(ColorCollection.VALUES, ModBlocks.COLORED_POTATO_PEELS_BLOCK, (color, block) -> addBlock(block, "Block of " + colorLang(color) + " Potato Peels"));
+        addBlock(ModBlocks.RGB_CANDLE_CAKE, "Cake with RGB Candle");
         ModBlocks.BLOCKS.getEntries().forEach(this::lang);
         ModItems.ITEMS.getEntries().forEach(this::lang);
         ModEntityType.ENTITY_TYPES.getEntries().forEach(this::lang);
@@ -44,8 +50,6 @@ public class ModLanguageProvider extends LanguageProvider {
 
         ModTags.Items.COLORED_LOGS.forEach(this::lang);
 
-        ColorCollection.zipApply(ColorCollection.VALUES, ModBlocks.COLORED_POTATO_PEELS_BLOCK, (color, block) -> addBlock(block, "Block of " + colorLang(color) + " Potato Peels"));
-        addBlock(ModBlocks.RGB_CANDLE_CAKE, "Cake with RGB Candle");
         DyeColor.VALUES.forEach(color -> add("item.worldofcolor." + color.getName() + "_water_bottle", colorLang(color) + " Water Bottle"));
         DyeColor.VALUES.forEach(color -> add("item.worldofcolor." + color.getName() + "_water_bucket", colorLang(color) + " Water Bucket"));
         addBannerPattern(ModBannerPatterns.BOTTOM_LEFT, "Per Base Dexter Canton");
@@ -110,11 +114,12 @@ public class ModLanguageProvider extends LanguageProvider {
         );
     }
 
-    // Override the base method to catch the Exception, to be consistent with the other data providers, which doesn't throw on duplicate value (either skip or replace)
+    // Override the base method to only add non translated keys
     @Override
     public void add(String key, Component value) {
-        try {
+        if(!translatedKeys.contains(key)) {
+            translatedKeys.add(key);
             super.add(key, value);
-        } catch (Exception _) {}
+        }
     }
 }
