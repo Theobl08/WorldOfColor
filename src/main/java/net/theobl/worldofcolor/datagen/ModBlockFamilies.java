@@ -3,15 +3,19 @@ package net.theobl.worldofcolor.datagen;
 import com.google.common.collect.Maps;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.BlockFamily;
+import net.minecraft.util.Util;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColorCollection;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.theobl.worldofcolor.block.ColoringColorCollection;
 import net.theobl.worldofcolor.block.ModBlocks;
+import net.theobl.worldofcolor.util.ModUtil;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -76,6 +80,16 @@ public class ModBlockFamilies {
                     .generateStonecutterRecipe()
                     .getFamily()
     );
+    public static final List<BlockFamily> CLASSIC_WOOLS = Util.make(new ArrayList<>(), list -> {
+        for (int i = 0; i < ModBlocks.CLASSIC_WOOLS.size(); i++) {
+            list.add(familyBuilder(ModBlocks.CLASSIC_WOOLS.get(i))
+                    .carpet(ModBlocks.CLASSIC_CARPETS.get(i))
+                    .stairs(ModBlocks.CLASSIC_WOOL_STAIRS.get(i))
+                    .slab(ModBlocks.CLASSIC_WOOL_SLABS.get(i))
+                    .recipeGroupPrefix(RECIPE_GROUP_PREFIX_WOOLEN)
+                    .getFamily());
+        }
+    });
     public static final BlockFamily RGB_WOOL = familyBuilder(ModBlocks.RGB_WOOL)
             .carpet(ModBlocks.RGB_CARPET)
             .stairs(ModBlocks.RGB_WOOL_STAIRS)

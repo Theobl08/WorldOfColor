@@ -59,6 +59,8 @@ public class ModDataMapProvider extends DataMapProvider {
         ModBlocks.COLORED_WOODS.forEach(block -> registerFlammable(block, 5, 5));
         ModBlocks.COLORED_LEAVES.forEach(block -> registerFlammable(block, 30, 60));
         ModBlocks.CLASSIC_WOOLS.forEach(block -> registerFlammable(block, 30, 60));
+        ModBlocks.CLASSIC_WOOL_STAIRS.forEach(block -> registerFlammable(block, 30, 60));
+        ModBlocks.CLASSIC_WOOL_SLABS.forEach(block -> registerFlammable(block, 30, 60));
         ModBlocks.CLASSIC_CARPETS.forEach(block -> registerFlammable(block, 60, 20));
         ModBlocks.COLORED_SHELVES.forEach(block -> registerFlammable(block, 30, 20));
         registerFlammable(ModBlocks.LIGHT_GRAY_TULIP, 60, 100);

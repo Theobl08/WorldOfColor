@@ -90,7 +90,7 @@ public class ModRecipeProvider extends RecipeProvider {
         stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.QUILTED_CONCRETES, ModBlocks.SIMPLE_COLORED_BLOCKS);
 
         ColorCollection.zipApply(ModBlocks.GLAZED_CONCRETES, Blocks.CONCRETE, this::smeltingResultFromBase);
-        ModUtil.zipApply(ModBlocks.CLASSIC_CARPETS, ModBlocks.CLASSIC_WOOLS, this::carpet);
+//        ModUtil.zipApply(ModBlocks.CLASSIC_CARPETS, ModBlocks.CLASSIC_WOOLS, this::carpet);
 
         ColorCollection.zipApply(ModBlocks.COLORED_PLANKS, ModTags.Items.COLORED_LOGS, (planks, logTag) -> planksFromLogs(planks, logTag, 4));
         ColorCollection.zipApply(ModBlocks.COLORED_WOODS, ModBlocks.COLORED_LOGS, this::woodFromLogs);

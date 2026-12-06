@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "worldofcolor:block/capri_wool_slab"
+    },
+    "type=double": {
+      "model": "worldofcolor:block/capri_wool"
+    },
+    "type=top": {
+      "model": "worldofcolor:block/capri_wool_slab_top"
+    }
+  }
+}

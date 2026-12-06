@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "worldofcolor:block/dull_orange_wool",
+    "side": "worldofcolor:block/dull_orange_wool",
+    "top": "worldofcolor:block/dull_orange_wool"
+  }
+}

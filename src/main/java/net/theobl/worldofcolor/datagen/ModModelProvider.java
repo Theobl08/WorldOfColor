@@ -85,7 +85,7 @@ public class ModModelProvider extends ModelProvider {
         ModBlocks.COLORED_POTATO_PEELS_BLOCK.forEach(block -> blockModels.createTrivialCube(block.get()));
         coloredBlockModels.createGlassBlocks(ModBlocks.HARDENED_GLASS.get(), ModBlocks.HARDENED_GLASS_PANE.get(), Blocks.GLASS_PANE);
         ColorCollectionUtil.zipApply(ModBlocks.HARDENED_STAINED_GLASS.map(Holder::value), ModBlocks.HARDENED_STAINED_GLASS_PANE.map(Holder::value), Blocks.STAINED_GLASS_PANE, coloredBlockModels::createGlassBlocks);
-        ModUtil.zipApply(ModBlocks.CLASSIC_WOOLS, ModBlocks.CLASSIC_CARPETS, coloredBlockModels::createFullAndCarpetBlocks);
+//        ModUtil.zipApply(ModBlocks.CLASSIC_WOOLS, ModBlocks.CLASSIC_CARPETS, coloredBlockModels::createFullAndCarpetBlocks);
         ColorCollectionUtil.zipApply(ModBlocks.COLORED_COPPER_CHESTS.coloring(), ModBlocks.COLORED_COPPER_BLOCKS.coloring(), COLORED_COPPER_CHESTS_TEXTURES,
                 (block, particle, texture) -> coloredBlockModels.createChest(block, particle, texture, false));
         ModBlocks.COLORED_COPPER_CHESTS.zipUnwaxedWaxed(coloredBlockModels::copyModel);

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "worldofcolor:block/classic_white_wool_slab"
+    },
+    "type=double": {
+      "model": "worldofcolor:block/classic_white_wool"
+    },
+    "type=top": {
+      "model": "worldofcolor:block/classic_white_wool_slab_top"
+    }
+  }
+}

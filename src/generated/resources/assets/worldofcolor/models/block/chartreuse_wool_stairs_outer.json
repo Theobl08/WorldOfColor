@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "worldofcolor:block/chartreuse_wool",
+    "side": "worldofcolor:block/chartreuse_wool",
+    "top": "worldofcolor:block/chartreuse_wool"
+  }
+}

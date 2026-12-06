@@ -1,4 +1,4 @@
-// 26.3	2026-12-03T12:07:05.7200786	worldofcolor-global/Tags for minecraft:block mod id worldofcolor
+// 26.3	2026-12-06T14:40:08.0665246	worldofcolor-global/Tags for minecraft:block mod id worldofcolor
 db245252eb0be16ddfea2e7c10c1b2c19fc2734b data/c/tags/block/concretes.json
 3d6c0b035c67e9cd0ddbf4a707ff7bcd3291dd4f data/c/tags/block/dyed/black.json
 3fc255a89a05737990876711691e7477845dfbe0 data/c/tags/block/dyed/blue.json
@@ -55,9 +55,9 @@ b5752dba81fe58ef5fbb4108c3540ee253b7267a data/minecraft/tags/block/needs_stone_t
 7d53dbc02c6e678cd90c897885a2489382878601 data/minecraft/tags/block/planks.json
 2351f26121bc68d6a820bb3dcbef4fba48958d3f data/minecraft/tags/block/saplings.json
 3823494ecc0cc1a1a081a39bea36cf793133129b data/minecraft/tags/block/shulker_boxes.json
-3fcab7fb50f3ccdf70c2e70daae35a8a24e416ea data/minecraft/tags/block/slabs.json
+3418f600363d7b7a7e8369df638fe589a2eee77b data/minecraft/tags/block/slabs.json
 c4c6fc1f01ba8edd049865dc43ddbc84bd0dc6b6 data/minecraft/tags/block/small_flowers.json
-30d759b40f823d24705a9db99b6884c46bd4e6dd data/minecraft/tags/block/stairs.json
+e6c70f920418f53f07aa602d062abeafdeb12ef6 data/minecraft/tags/block/stairs.json
 7afb8d0ed6a635c2735ea2d04f8a24483c02ab84 data/minecraft/tags/block/standing_signs.json
 b9d95dc501e4aa158d9141ca972d3d1f87f89c22 data/minecraft/tags/block/terracotta.json
 d899c9501325c18b79823e2c08e0039a9d11c273 data/minecraft/tags/block/trapdoors.json
@@ -74,8 +74,8 @@ cadfc76e158fa1911976d27920b0b4e73cd56df0 data/minecraft/tags/block/wooden_stairs
 d56ae295b06da18d89c9d85510457833c3169f96 data/minecraft/tags/block/wooden_trapdoors.json
 4bdd1e3aa9a9aeae77e5f49c2337d9563e5d1382 data/minecraft/tags/block/wool.json
 4c39a9bade32aa4fd1ba367e875e40c6833deb59 data/minecraft/tags/block/wool_carpets.json
-e066634078dbe9235ae0bc4302269263ad967ab1 data/minecraft/tags/block/wool_slabs.json
-c9e93f72fa352b832631df92c35ab3b5b792c8e3 data/minecraft/tags/block/wool_stairs.json
+5e755ee50d68e14063b103ac41025e27fe5c0c9b data/minecraft/tags/block/wool_slabs.json
+7ab3da8a4733fc80bd3c820e157f4a02100d210f data/minecraft/tags/block/wool_stairs.json
 3faff778a191beab0892f3e534222b8a98a4ecd0 data/worldofcolor/tags/block/black_logs.json
 c1de68176301ed3900150a3f139338217b7c2fda data/worldofcolor/tags/block/blue_logs.json
 adc75c57d6cee723479cb06625d3df86a5ff2c41 data/worldofcolor/tags/block/brown_logs.json

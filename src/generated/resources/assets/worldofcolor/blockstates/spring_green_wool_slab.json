@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "worldofcolor:block/spring_green_wool_slab"
+    },
+    "type=double": {
+      "model": "worldofcolor:block/spring_green_wool"
+    },
+    "type=top": {
+      "model": "worldofcolor:block/spring_green_wool_slab_top"
+    }
+  }
+}

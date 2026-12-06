@@ -88,6 +88,14 @@
       "burn_odds": 60,
       "ignite_odds": 30
     },
+    "worldofcolor:bright_cyan_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:bright_cyan_wool_stairs": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
     "worldofcolor:bright_magenta_carpet": {
       "burn_odds": 20,
       "ignite_odds": 60
@@ -96,11 +104,27 @@
       "burn_odds": 60,
       "ignite_odds": 30
     },
+    "worldofcolor:bright_magenta_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:bright_magenta_wool_stairs": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
     "worldofcolor:bright_yellow_carpet": {
       "burn_odds": 20,
       "ignite_odds": 60
     },
     "worldofcolor:bright_yellow_wool": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:bright_yellow_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:bright_yellow_wool_stairs": {
       "burn_odds": 60,
       "ignite_odds": 30
     },
@@ -152,6 +176,14 @@
       "burn_odds": 60,
       "ignite_odds": 30
     },
+    "worldofcolor:capri_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:capri_wool_stairs": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
     "worldofcolor:chartreuse_carpet": {
       "burn_odds": 20,
       "ignite_odds": 60
@@ -160,11 +192,27 @@
       "burn_odds": 60,
       "ignite_odds": 30
     },
+    "worldofcolor:chartreuse_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:chartreuse_wool_stairs": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
     "worldofcolor:classic_white_carpet": {
       "burn_odds": 20,
       "ignite_odds": 60
     },
     "worldofcolor:classic_white_wool": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:classic_white_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:classic_white_wool_stairs": {
       "burn_odds": 60,
       "ignite_odds": 30
     },
@@ -216,11 +264,27 @@
       "burn_odds": 60,
       "ignite_odds": 30
     },
+    "worldofcolor:dark_gray_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:dark_gray_wool_stairs": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
     "worldofcolor:dull_orange_carpet": {
       "burn_odds": 20,
       "ignite_odds": 60
     },
     "worldofcolor:dull_orange_wool": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:dull_orange_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:dull_orange_wool_stairs": {
       "burn_odds": 60,
       "ignite_odds": 30
     },
@@ -632,6 +696,14 @@
       "burn_odds": 60,
       "ignite_odds": 30
     },
+    "worldofcolor:rose_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:rose_wool_stairs": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
     "worldofcolor:silver_carpet": {
       "burn_odds": 20,
       "ignite_odds": 60
@@ -640,11 +712,27 @@
       "burn_odds": 60,
       "ignite_odds": 30
     },
+    "worldofcolor:silver_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:silver_wool_stairs": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
     "worldofcolor:spring_green_carpet": {
       "burn_odds": 20,
       "ignite_odds": 60
     },
     "worldofcolor:spring_green_wool": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:spring_green_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:spring_green_wool_stairs": {
       "burn_odds": 60,
       "ignite_odds": 30
     },
@@ -784,11 +872,27 @@
       "burn_odds": 60,
       "ignite_odds": 30
     },
+    "worldofcolor:ultramarine_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:ultramarine_wool_stairs": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
     "worldofcolor:vibrant_green_carpet": {
       "burn_odds": 20,
       "ignite_odds": 60
     },
     "worldofcolor:vibrant_green_wool": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:vibrant_green_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:vibrant_green_wool_stairs": {
       "burn_odds": 60,
       "ignite_odds": 30
     },
@@ -800,6 +904,14 @@
       "burn_odds": 60,
       "ignite_odds": 30
     },
+    "worldofcolor:vibrant_purple_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:vibrant_purple_wool_stairs": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
     "worldofcolor:vibrant_red_carpet": {
       "burn_odds": 20,
       "ignite_odds": 60
@@ -808,11 +920,27 @@
       "burn_odds": 60,
       "ignite_odds": 30
     },
+    "worldofcolor:vibrant_red_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:vibrant_red_wool_stairs": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
     "worldofcolor:violet_carpet": {
       "burn_odds": 20,
       "ignite_odds": 60
     },
     "worldofcolor:violet_wool": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:violet_wool_slab": {
+      "burn_odds": 60,
+      "ignite_odds": 30
+    },
+    "worldofcolor:violet_wool_stairs": {
       "burn_odds": 60,
       "ignite_odds": 30
     },

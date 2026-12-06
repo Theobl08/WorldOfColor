@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "worldofcolor:block/ultramarine_wool",
+    "side": "worldofcolor:block/ultramarine_wool",
+    "top": "worldofcolor:block/ultramarine_wool"
+  }
+}

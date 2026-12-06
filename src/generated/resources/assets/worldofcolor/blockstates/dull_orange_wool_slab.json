@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "worldofcolor:block/dull_orange_wool_slab"
+    },
+    "type=double": {
+      "model": "worldofcolor:block/dull_orange_wool"
+    },
+    "type=top": {
+      "model": "worldofcolor:block/dull_orange_wool_slab_top"
+    }
+  }
+}

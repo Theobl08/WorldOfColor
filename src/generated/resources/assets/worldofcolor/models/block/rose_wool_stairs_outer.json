@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "worldofcolor:block/rose_wool",
+    "side": "worldofcolor:block/rose_wool",
+    "top": "worldofcolor:block/rose_wool"
+  }
+}

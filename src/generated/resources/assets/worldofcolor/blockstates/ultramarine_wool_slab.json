@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "worldofcolor:block/ultramarine_wool_slab"
+    },
+    "type=double": {
+      "model": "worldofcolor:block/ultramarine_wool"
+    },
+    "type=top": {
+      "model": "worldofcolor:block/ultramarine_wool_slab_top"
+    }
+  }
+}

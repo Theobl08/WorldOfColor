@@ -123,8 +123,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.HARDENED_GLASS_PANE)
                 .addAll(ModBlocks.HARDENED_STAINED_GLASS_PANE);
         this.tag(BlockTags.WOOL).addAll(ModBlocks.CLASSIC_WOOLS).add(ModBlocks.RGB_WOOL).add(ModBlocks.MISSINGNO_WOOL);
-        this.tag(BlockItemTags.WOOL_STAIRS).add(ModBlocks.RGB_WOOL_STAIRS).add(ModBlocks.MISSINGNO_WOOL_STAIRS);
-        this.tag(BlockItemTags.WOOL_SLABS).add(ModBlocks.RGB_WOOL_SLAB).add(ModBlocks.MISSINGNO_WOOL_SLAB);
+        this.tag(BlockItemTags.WOOL_STAIRS).addAll(ModBlocks.CLASSIC_WOOL_STAIRS).add(ModBlocks.RGB_WOOL_STAIRS).add(ModBlocks.MISSINGNO_WOOL_STAIRS);
+        this.tag(BlockItemTags.WOOL_SLABS).addAll(ModBlocks.CLASSIC_WOOL_SLABS).add(ModBlocks.RGB_WOOL_SLAB).add(ModBlocks.MISSINGNO_WOOL_SLAB);
         this.tag(BlockTags.WOOL_CARPETS).addAll(ModBlocks.CLASSIC_CARPETS).add(ModBlocks.RGB_CARPET).add(ModBlocks.MISSINGNO_CARPET);
         this.tag(Tags.BlockItems.STRIPPED_LOGS).addAll(ModBlocks.COLORED_STRIPPED_LOGS);
         this.tag(Tags.BlockItems.STRIPPED_WOODS).addAll(ModBlocks.COLORED_STRIPPED_WOODS);

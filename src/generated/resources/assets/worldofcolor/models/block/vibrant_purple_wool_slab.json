@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "worldofcolor:block/vibrant_purple_wool",
+    "side": "worldofcolor:block/vibrant_purple_wool",
+    "top": "worldofcolor:block/vibrant_purple_wool"
+  }
+}

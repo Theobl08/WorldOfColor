@@ -43,6 +43,16 @@ public class ModBlocks {
             Block::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()).mapColor(MapColor.WOOL)
     );
+    public static final List<DeferredBlock<Block>> CLASSIC_WOOL_STAIRS = registerClassic(
+            "wool_stairs",
+            p -> new StairBlock(Blocks.WOOL.white().defaultBlockState(), p),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()).mapColor(MapColor.WOOL).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE)
+    );
+    public static final List<DeferredBlock<Block>> CLASSIC_WOOL_SLABS = registerClassic(
+            "wool_slab",
+            SlabBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()).mapColor(MapColor.WOOL).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE)
+    );
     public static final List<DeferredBlock<Block>> CLASSIC_CARPETS = registerClassic(
             "carpet",
             CarpetBlock::new,

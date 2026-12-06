@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "worldofcolor:block/classic_white_wool",
+    "side": "worldofcolor:block/classic_white_wool",
+    "top": "worldofcolor:block/classic_white_wool"
+  }
+}
