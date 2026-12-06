@@ -88,7 +88,15 @@ public class ModCreativeModeTabs {
                             output.accept(ModBlocks.COLORED_BRICK_WALLS.pick(color));
                         }
                         for (DeferredHolder<Block, ? extends Block> block : ModBlocks.BLOCKS.getEntries()) {
-                            if(block.get().asItem() != Blocks.AIR.asItem() && block.get().asItem() != Items.CAULDRON && !block.getId().getPath().contains("rgb") && !block.getId().getPath().contains("missingno")) {
+                            if(block.get().asItem() != Blocks.AIR.asItem()
+                                    && block.get().asItem() != Items.CAULDRON
+                                    && !block.getId().getPath().contains("rgb")
+                                    && !block.getId().getPath().contains("missingno")
+                                    && !ModBlocks.CLASSIC_WOOLS.contains(block)
+                                    && !ModBlocks.CLASSIC_WOOL_STAIRS.contains(block)
+                                    && !ModBlocks.CLASSIC_WOOL_SLABS.contains(block)
+                                    && !ModBlocks.CLASSIC_CARPETS.contains(block)
+                            ) {
                                 if(block.is(ModBlocks.LIGHT_GRAY_TULIP.getId())) {
                                     output.accept(Blocks.WHITE_TULIP);
                                 } else if (block.is(ModBlocks.YELLOW_TULIP.getId())) {
@@ -154,6 +162,21 @@ public class ModCreativeModeTabs {
                                 .forEach(i -> acceptWithoutThrowing(output, i));
                     })
                     .build());
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CLASSIC_COLORED_BLOCKS = CREATIVE_MODE_TABS.register(
+            "classic_colored_blocks",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.worldofcolor.classic_colored_blocks"))
+                    .withTabsBefore(RGB_TAB.getId())
+                    .icon(() -> ModBlocks.CLASSIC_WOOLS.get(12).toStack())
+                    .displayItems((parameters, output) -> {
+                        ModBlocks.CLASSIC_WOOLS.forEach(output::accept);
+                        ModBlocks.CLASSIC_WOOL_STAIRS.forEach(output::accept);
+                        ModBlocks.CLASSIC_WOOL_SLABS.forEach(output::accept);
+                        ModBlocks.CLASSIC_CARPETS.forEach(output::accept);
+                    })
+                    .build()
+    );
 
     @SuppressWarnings("deprecation")
     private static void generateMissingnoBanner(CreativeModeTab.Output output, HolderGetter<BannerPattern> patternGetter) {

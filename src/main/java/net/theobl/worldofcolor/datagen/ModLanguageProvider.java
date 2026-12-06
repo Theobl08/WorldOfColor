@@ -39,6 +39,7 @@ public class ModLanguageProvider extends LanguageProvider {
     protected void addTranslations() {
         addCreativeModeTab(ModCreativeModeTabs.MAIN_TAB, "World of Color");
         addCreativeModeTab(ModCreativeModeTabs.RGB_TAB, "RGB Blocks");
+        addCreativeModeTab(ModCreativeModeTabs.CLASSIC_COLORED_BLOCKS, "Classic Colored Blocks");
         add("config.jade.plugin_worldofcolor.dyed_water_cauldron", "Dyed Water Cauldron Water Color");
         ColorCollection.zipApply(ColorCollection.VALUES, ModBlocks.COLORED_POTATO_PEELS_BLOCK, (color, block) -> addBlock(block, "Block of " + colorLang(color) + " Potato Peels"));
         addBlock(ModBlocks.RGB_CANDLE_CAKE, "Cake with RGB Candle");
