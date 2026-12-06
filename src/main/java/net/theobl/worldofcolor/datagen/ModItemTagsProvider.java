@@ -3,24 +3,26 @@ package net.theobl.worldofcolor.datagen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.TagAppender;
 import net.minecraft.references.BlockItemIds;
-import net.minecraft.resources.Identifier;
 import net.minecraft.tags.*;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColorCollection;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.theobl.worldofcolor.WorldOfColor;
 import net.theobl.worldofcolor.block.ModBlocks;
 import net.theobl.worldofcolor.item.ModItems;
 import net.theobl.worldofcolor.tags.ModTags;
-import net.theobl.worldofcolor.util.ModUtil;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 
@@ -114,6 +116,8 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
         tag(ItemTags.BOATS).addAll(ModItems.COLORED_BOATS);
         tag(ItemTags.CHEST_BOATS).addAll(ModItems.COLORED_CHEST_BOATS);
 
+        List<ColorCollection<DeferredItem<Item>>> dyeableItems = dyeableItems();
+        dyeableItems.forEach(this::addColored);
         addColored(ModBlocks.SIMPLE_COLORED_BLOCKS);
         addColored(ModBlocks.COLORED_BRICKS);
         addColored(ModBlocks.COLORED_BRICK_STAIRS);
@@ -177,5 +181,32 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
         } catch (IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException e) {
             throw new IllegalStateException(Tags.Items.class.getName() + " is missing tag name: " + name);
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    protected static List<ColorCollection<DeferredItem<Item>>> dyeableItems() {
+        var dyeableBlockItems = ModBlockTagsProvider.dyeableBlocks().stream()
+                .map(c -> c.map(ItemLike::asItem))
+                .filter(c -> c.black() != Items.AIR)
+                .distinct()
+                .map(c -> c.map(item -> DeferredItem.createItem(BuiltInRegistries.ITEM.getKey(item))))
+                .toList();
+        List<ColorCollection<DeferredItem<Item>>> dyeableItems = new ArrayList<>(dyeableBlockItems);
+
+        for(Field field : ModItems.class.getDeclaredFields()) {
+            if(Modifier.isPublic(field.getModifiers()) && Modifier.isStatic(field.getModifiers()) && Modifier.isFinal(field.getModifiers())) {
+                try {
+                    if(ColorCollection.class.isAssignableFrom(field.getType())) {
+                        ColorCollection<?> colorCollection = (ColorCollection<?>) field.get(null);
+                        if(colorCollection.black() instanceof DeferredItem<?>) {
+                            dyeableItems.add((ColorCollection<DeferredItem<Item>>) colorCollection);
+                        }
+                    }
+                } catch (IllegalAccessException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+        return dyeableItems.stream().distinct().toList();
     }
 }

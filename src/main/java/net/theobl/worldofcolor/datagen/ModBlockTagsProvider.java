@@ -1,9 +1,7 @@
 package net.theobl.worldofcolor.datagen;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockItemTagId;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
@@ -21,7 +19,8 @@ import net.theobl.worldofcolor.tags.ModTags;
 import net.theobl.worldofcolor.util.ModUtil;
 
 import java.lang.reflect.Field;
-import java.util.Locale;
+import java.lang.reflect.Modifier;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
 public class ModBlockTagsProvider extends BlockTagsProvider {
@@ -172,6 +171,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             this.tag(BlockItemTags.LOGS_THAT_BURN.block()).addTag(tagKey);
         }
 
+        List<ColorCollection<DeferredBlock<Block>>> dyeableBlocks = dyeableBlocks();
+        dyeableBlocks.forEach(this::addColored);
         addColored(ModBlocks.SIMPLE_COLORED_BLOCKS);
         addColored(ModBlocks.COLORED_BRICKS);
         addColored(ModBlocks.COLORED_BRICK_STAIRS);
@@ -235,5 +236,34 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     private void addColored(ColorCollection<DeferredBlock<Block>> collection) {
         ColorCollection.zipApply(Tags.BlockItems.DYED_COLORS.map(this::tag), collection, IntrinsicHolderTagAppender::add);
+    }
+
+    @SuppressWarnings("unchecked")
+    protected static List<ColorCollection<DeferredBlock<Block>>> dyeableBlocks() {
+        List<ColorCollection<DeferredBlock<Block>>> collections = new ArrayList<>();
+
+        for(Field field : ModBlocks.class.getDeclaredFields()) {
+            if(Modifier.isPublic(field.getModifiers()) && Modifier.isStatic(field.getModifiers()) && Modifier.isFinal(field.getModifiers())) {
+                try {
+                    if(ColorCollection.class.isAssignableFrom(field.getType())) {
+                        ColorCollection<?> colorCollection = (ColorCollection<?>) field.get(null);
+                        if(colorCollection.black() instanceof DeferredBlock<?>) {
+                            collections.add((ColorCollection<DeferredBlock<Block>>) colorCollection);
+                        }
+                    } else if(ColoringColorCollection.class.isAssignableFrom(field.getType())) {
+                        ColoringColorCollection<?> colorCollection = (ColoringColorCollection<?>) field.get(null);
+                        if(colorCollection.coloring().black() instanceof DeferredBlock<?>) {
+                            collections.add((ColorCollection<DeferredBlock<Block>>) colorCollection.coloring());
+                            collections.add((ColorCollection<DeferredBlock<Block>>) colorCollection.waxed());
+                        }
+                    }
+                } catch (IllegalAccessException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+        collections.addAll(ModBlocks.COLORED_POTTED_PLANTS.values());
+//        collections.sort(Comparator.comparing(c -> c.black().key().identifier().getPath().replace("black_","")));
+        return collections;
     }
 }
