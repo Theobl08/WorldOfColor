@@ -634,7 +634,7 @@ public class ModBlocks {
     }
 
     private static Map<ResourceKey<Block>, ColorCollection<DeferredBlock<Block>>> registerColoredPottedPlant() {
-        Map<ResourceKey<Block>, ColorCollection<DeferredBlock<Block>>> pottedPlants = new HashMap<>();
+        Map<ResourceKey<Block>, ColorCollection<DeferredBlock<Block>>> pottedPlants = new LinkedHashMap<>();
         for (ResourceKey<Block> plant : POTTABLE_PLANTS) {
             pottedPlants.put(plant, ColorCollectionUtil.registerBlocks(
                     createSimpleColored("potted_" + plant.identifier().getPath()),
