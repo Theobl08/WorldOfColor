@@ -1,8 +1,10 @@
 package net.theobl.worldofcolor;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -15,6 +17,8 @@ import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.ItemFrameRenderer;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.fog.environment.FogEnvironment;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.client.resources.model.sprite.AtlasManager;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -24,7 +28,6 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -35,22 +38,25 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.fluid.FluidTintSource;
 import net.neoforged.neoforge.client.fluid.FluidTintSources;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
-import net.theobl.worldofcolor.block.DyedWaterLiquidBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.theobl.worldofcolor.block.ModBlocks;
 import net.theobl.worldofcolor.block.entity.DyedWaterCauldronBlockEntity;
 import net.theobl.worldofcolor.block.entity.DyedWaterLiquidBlockEntity;
 import net.theobl.worldofcolor.block.entity.ModBlockEntityType;
 import net.theobl.worldofcolor.client.model.geom.ModModelLayers;
+import net.theobl.worldofcolor.client.renderer.ModSpriteId;
 import net.theobl.worldofcolor.client.renderer.blockentity.ColoredBannerRenderer;
 import net.theobl.worldofcolor.client.renderer.blockentity.ColoredDecoratedPotRenderer;
 import net.theobl.worldofcolor.client.renderer.blockentity.DyedWaterCauldronRenderer;
@@ -73,6 +79,15 @@ import java.util.List;
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
 @EventBusSubscriber(value = Dist.CLIENT)
 public class WorldOfColorClient {
+    public static final DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = DependentDeferredRegister.createBlockEntityRenderers(WorldOfColor.MODID);
+    public static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS = DependentDeferredRegister.createEntityRenderers(WorldOfColor.MODID);
+    public static final DeferredRegister<MapCodec<? extends SpecialModelRenderer.Unbaked<?>>> SPECIAL_MODEL_RENDERER_TYPES = DeferredRegister.create(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, WorldOfColor.MODID);
+
+    public WorldOfColorClient(IEventBus modEventBus) {
+        registerBlockEntityRenderers(modEventBus);
+        registerSpecialModelRenderer(modEventBus);
+    }
+
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         // Some client setup code
@@ -84,20 +99,56 @@ public class WorldOfColorClient {
         ModModelLayers.COLORED_CHEST_BOATS.forEach(layer -> event.registerLayerDefinition(layer, BoatModel::createChestBoatModel));
     }
 
-    @SubscribeEvent
-    public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    private static void registerBlockEntityRenderers(IEventBus eventBus) {
         for (DyeColor color : ModUtil.COLORS) {
-            event.registerEntityRenderer(ModEntityType.COLORED_BOATS.pick(color).get(), context -> new BoatRenderer(context, ModModelLayers.COLORED_BOATS.pick(color)));
-            event.registerEntityRenderer(ModEntityType.COLORED_CHEST_BOATS.pick(color).get(), context -> new BoatRenderer(context, ModModelLayers.COLORED_CHEST_BOATS.pick(color)));
-            event.registerEntityRenderer(ModEntityType.COLORED_ITEM_FRAMES.pick(color).get(), ItemFrameRenderer::new);
-            event.registerEntityRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.pick(color).get(), ItemFrameRenderer::new);
+            ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_BOATS.pick(color), context -> new BoatRenderer(context, ModModelLayers.COLORED_BOATS.pick(color)));
+            ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_CHEST_BOATS.pick(color), context -> new BoatRenderer(context, ModModelLayers.COLORED_CHEST_BOATS.pick(color)));
+//            ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.pick(color), ItemFrameRenderer::new); //throw error. Why ? I don't know...
+//            ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.pick(color), ItemFrameRenderer::new); //throw error. Why ? I don't know...
         }
-        event.registerEntityRenderer(ModEntityType.RGB_CUSHION.get(), RgbCushionRenderer::new);
-        event.registerEntityRenderer(ModEntityType.MISSINGNO_CUSHION.get(), MissingnoCushionRenderer::new);
+        //Yeah... I can't do a foreach because that throws "Adding duplicate value to registry" error
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.white(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.lightGray(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.gray(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.black(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.brown(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.red(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.orange(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.yellow(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.lime(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.green(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.cyan(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.lightBlue(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.blue(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.purple(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.magenta(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_ITEM_FRAMES.pink(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.white(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.lightGray(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.gray(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.black(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.brown(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.red(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.orange(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.yellow(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.lime(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.green(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.cyan(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.lightBlue(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.blue(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.purple(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.magenta(), ItemFrameRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.COLORED_GLOW_ITEM_FRAMES.pink(), ItemFrameRenderer::new);
 
-        event.registerBlockEntityRenderer(ModBlockEntityType.COLORED_DECORATED_POT.get(), ColoredDecoratedPotRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntityType.RGB_BANNER.get(), ColoredBannerRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntityType.DYED_WATER_CAULDRON.get(), DyedWaterCauldronRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.RGB_CUSHION, RgbCushionRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntityType.MISSINGNO_CUSHION, MissingnoCushionRenderer::new);
+
+        BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlockEntityType.COLORED_DECORATED_POT, ColoredDecoratedPotRenderer::new);
+        BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlockEntityType.RGB_BANNER, ColoredBannerRenderer::new);
+        BLOCK_ENTITY_RENDERERS.registerRenderer(ModBlockEntityType.DYED_WATER_CAULDRON, DyedWaterCauldronRenderer::new);
+
+        BLOCK_ENTITY_RENDERERS.register(eventBus);
+        ENTITY_RENDERERS.register(eventBus);
     }
 
     @SubscribeEvent
@@ -115,10 +166,10 @@ public class WorldOfColorClient {
         );
     }
 
-    @SubscribeEvent
-    public static void registerSpecialModelRenderer(RegisterSpecialModelRendererEvent event) {
-        event.register(WorldOfColor.asResource("decorated_pot"), ColoredDecoratedPotSpecialRenderer.Unbaked.MAP_CODEC);
-        event.register(WorldOfColor.asResource("rgb_banner"), ColoredBannerSpecialRenderer.Unbaked.MAP_CODEC);
+    private static void registerSpecialModelRenderer(IEventBus eventBus) {
+        SPECIAL_MODEL_RENDERER_TYPES.register("decorated_pot", () -> ColoredDecoratedPotSpecialRenderer.Unbaked.MAP_CODEC);
+        SPECIAL_MODEL_RENDERER_TYPES.register("rgb_banner", () -> ColoredBannerSpecialRenderer.Unbaked.MAP_CODEC);
+        SPECIAL_MODEL_RENDERER_TYPES.register(eventBus);
     }
 
     @SubscribeEvent
@@ -149,6 +200,7 @@ public class WorldOfColorClient {
     @SubscribeEvent
     public static void registerFluidModels(RegisterFluidModelsEvent event) {
         event.register(
+                ModFluids.DYED_WATER,
                 new FluidModel.Unbaked(
                         new Material(Identifier.withDefaultNamespace("block/water_still")),
                         new Material(Identifier.withDefaultNamespace("block/water_flow")),
@@ -171,29 +223,26 @@ public class WorldOfColorClient {
                                 }
                                 return FluidTintSource.super.colorInWorld(fluidState, blockState, level, pos);
                             }
-                        }),
-                ModFluids.DYED_WATER,
-                ModFluids.FLOWING_DYED_WATER
+                        })
         );
         event.register(
+                ModFluids.RGB_WATER,
                 new FluidModel.Unbaked(
                         new Material(WorldOfColor.asResource("block/rgb_water_still")),
                         new Material(WorldOfColor.asResource("block/rgb_water_flow")),
                         new Material(WorldOfColor.asResource("block/rgb_water_overlay")),
                         null,
                         null
-                ),
-                ModFluids.RGB_WATER,
-                ModFluids.FLOWING_RGB_WATER
+                )
         );
     }
 
     @SubscribeEvent
     public static void registerClientExtension(RegisterClientExtensionsEvent event) {
-        event.registerFluidType(new IClientFluidTypeExtensions() {
+        event.registerFluid(new IClientFluidExtensions() {
             @Override
             public void modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector4f fluidFogColor) {
-                IClientFluidTypeExtensions.super.modifyFogColor(camera, partialTick, level, renderDistance, darkenWorldAmount, fluidFogColor);
+                IClientFluidExtensions.super.modifyFogColor(camera, partialTick, level, renderDistance, darkenWorldAmount, fluidFogColor);
                 if(level.getBlockEntity(camera.blockPosition()) instanceof DyedWaterLiquidBlockEntity blockEntity) {
                     DyedItemColor color = blockEntity.getColor();
                     float red = ARGB.red(color.rgb()) / 255F;
@@ -215,12 +264,23 @@ public class WorldOfColorClient {
                 fogData.skyEnd = fogData.environmentalEnd;
                 fogData.cloudEnd = fogData.environmentalEnd;
             }
-        }, ModFluids.DYED_WATER_TYPE);
+        }, ModFluids.DYED_WATER);
     }
 
     @SubscribeEvent
     public static void registerPictureInPictureRenderers(RegisterPictureInPictureRenderersEvent event) {
         event.register(GuiColoredBannerResultRenderState.class,
                 () -> new GuiColoredBannerResultRenderer(Minecraft.getInstance().getAtlasManager()));
+    }
+
+    @SubscribeEvent
+    public static void registerAtlases(RegisterTextureAtlasesEvent event) {
+        event.register(
+                new AtlasManager.AtlasConfig(
+                        ModSpriteId.RGB_SHEET,
+                        ModSpriteId.RGB_SHEET_ID,
+                        false
+                )
+        );
     }
 }

@@ -2,6 +2,7 @@ package net.theobl.worldofcolor.item;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.EntityTypeTags;
@@ -47,14 +48,14 @@ public class ModItems {
     public static final ColorCollection<DeferredItem<Item>> COLORED_BOATS = ColorCollectionUtil.register(
             createSimpleColored("boat"),
             (name, color) -> ITEMS.registerItem(name,
-                    p -> new BoatItem(ModEntityType.COLORED_BOATS.pick(color).get(), p),
-                    p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1))
+                    BoatItem::new,
+                    p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(ModEntityType.COLORED_BOATS.pick(color).get()).dispensed(DispenseBehaviorIds.BOAT))
     );
     public static final ColorCollection<DeferredItem<Item>> COLORED_CHEST_BOATS = ColorCollectionUtil.register(
             createSimpleColored("chest_boat"),
             (name, color) -> ITEMS.registerItem(name,
-                    p -> new BoatItem(ModEntityType.COLORED_CHEST_BOATS.pick(color).get(), p),
-                    p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1))
+                    BoatItem::new,
+                    p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(ModEntityType.COLORED_CHEST_BOATS.pick(color).get()).dispensed(DispenseBehaviorIds.BOAT))
     );
     public static final ColorCollection<DeferredItem<Item>> COLORED_COPPER_GOLEM_STATUES = ColorCollectionUtil.register(
             createSimpleColored("copper_golem_statue"),
@@ -120,7 +121,7 @@ public class ModItems {
     public static final DeferredItem<BlockItem> RGB_SHULKER_BOX = ITEMS.registerItem(
             "rgb_shulker_box",
             p -> new BlockItem(ModBlocks.RGB_SHULKER_BOX.get(), p),
-            p -> p.stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY).useBlockDescriptionPrefix()
+            p -> p.stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY).useBlockDescriptionPrefix().dispensed(DispenseBehaviorIds.SHULKER_BOX)
     );
     public static final DeferredItem<Item> RGB_CUSHION = ITEMS.registerItem(
             "rgb_cushion",
@@ -141,20 +142,21 @@ public class ModItems {
     public static final DeferredItem<Item> RGB_HARNESS = ITEMS.registerSimpleItem(
             "rgb_harness",
             p -> p.stacksTo(1)
-                    .component(DataComponents.EQUIPPABLE,
-                            Equippable.builder(EquipmentSlot.BODY)
+                    .delayedComponent(DataComponents.EQUIPPABLE,
+                            context ->  Equippable.builder(EquipmentSlot.BODY)
                                     .setEquipSound(SoundEvents.HARNESS_EQUIP)
                                     .setAsset(ModEquipmentAssets.RGB_HARNESS)
-                                    .setAllowedEntities(BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.ENTITY_TYPE).getOrThrow(EntityTypeTags.CAN_EQUIP_HARNESS))
+                                    .setAllowedEntities(context.getOrThrow(EntityTypeTags.CAN_EQUIP_HARNESS))
                                     .setEquipOnInteract(true)
                                     .setCanBeSheared(true)
-                                    .setShearingSound(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.HARNESS_UNEQUIP))
+                                    .setShearingSound(SoundEvents.HARNESS_UNEQUIP)
                                     .build())
+                    .dispensed(DispenseBehaviorIds.EQUIPMENT)
     );
     public static final DeferredItem<BlockItem> MISSINGNO_SHULKER_BOX = ITEMS.registerItem(
             "missingno_shulker_box",
             p -> new BlockItem(ModBlocks.MISSINGNO_SHULKER_BOX.get(), p),
-            p -> p.stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY).useBlockDescriptionPrefix()
+            p -> p.stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY).useBlockDescriptionPrefix().dispensed(DispenseBehaviorIds.SHULKER_BOX)
     );
     public static final DeferredItem<Item> MISSINGNO_CUSHION = ITEMS.registerItem(
             "missingno_cushion",
@@ -169,15 +171,16 @@ public class ModItems {
     public static final DeferredItem<Item> MISSINGNO_HARNESS = ITEMS.registerSimpleItem(
             "missingno_harness",
             p -> p.stacksTo(1)
-                    .component(DataComponents.EQUIPPABLE,
-                            Equippable.builder(EquipmentSlot.BODY)
+                    .delayedComponent(DataComponents.EQUIPPABLE,
+                            context -> Equippable.builder(EquipmentSlot.BODY)
                                     .setEquipSound(SoundEvents.HARNESS_EQUIP)
                                     .setAsset(ModEquipmentAssets.MISSINGNO_HARNESS)
-                                    .setAllowedEntities(BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.ENTITY_TYPE).getOrThrow(EntityTypeTags.CAN_EQUIP_HARNESS))
+                                    .setAllowedEntities(context.getOrThrow(EntityTypeTags.CAN_EQUIP_HARNESS))
                                     .setEquipOnInteract(true)
                                     .setCanBeSheared(true)
-                                    .setShearingSound(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.HARNESS_UNEQUIP))
+                                    .setShearingSound(SoundEvents.HARNESS_UNEQUIP)
                                     .build())
+                    .dispensed(DispenseBehaviorIds.EQUIPMENT)
     );
 
     private static ColorCollection<String> createSimpleColored(String baseName) {

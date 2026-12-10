@@ -14,6 +14,6 @@ public class RgbCushionRenderer extends CushionRenderer {
     @Override
     public void extractRenderState(Cushion cushion, CushionRenderState state, float partialTicks) {
         super.extractRenderState(cushion, state, partialTicks);
-        state.texture = WorldOfColor.asResource("textures/entity/cushion/rgb_cushion.png");
+        state.texture = WorldOfColor.asResource("cushion/rgb_cushion");
     }
 }

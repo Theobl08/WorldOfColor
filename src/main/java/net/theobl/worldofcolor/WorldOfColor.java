@@ -4,7 +4,7 @@ import com.google.common.collect.ImmutableSet;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.item.component.Compostable;
 import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.level.block.BedBlock;
@@ -25,7 +25,7 @@ import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.RegisterCauldronFluidContentEvent;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import net.theobl.worldofcolor.block.DyedWaterCauldronBlock;
@@ -109,12 +109,12 @@ public class WorldOfColor {
     }
 
     private void extendPoiTypes(ExtendPoiTypesEvent event) {
-        ModBlocks.COLORED_LIGHTNING_RODS.forEach(block -> event.addBlockToPoi(PoiTypes.LIGHTNING_ROD, block.get()));
-        ModBlocks.COLORED_CAULDRONS.forEach(block -> event.addBlockToPoi(PoiTypes.LEATHERWORKER, block.get()));
-        ModBlocks.COLORED_LAVA_CAULDRONS.forEach(block -> event.addBlockToPoi(PoiTypes.LEATHERWORKER, block.get()));
-        ModBlocks.COLORED_WATER_CAULDRONS.forEach(block -> event.addBlockToPoi(PoiTypes.LEATHERWORKER, block.get()));
-        ModBlocks.COLORED_POWDER_SNOW_CAULDRONS.forEach(block -> event.addBlockToPoi(PoiTypes.LEATHERWORKER, block.get()));
-        event.addStatesToPoi(PoiTypes.HOME, ModBlocks.RGB_BED.get().getStateDefinition().getPossibleStates()
+        ModBlocks.COLORED_LIGHTNING_RODS.forEach(block -> event.addBlockToPoi(PoiTypeIds.LIGHTNING_ROD, block.get()));
+        ModBlocks.COLORED_CAULDRONS.forEach(block -> event.addBlockToPoi(PoiTypeIds.LEATHERWORKER, block.get()));
+        ModBlocks.COLORED_LAVA_CAULDRONS.forEach(block -> event.addBlockToPoi(PoiTypeIds.LEATHERWORKER, block.get()));
+        ModBlocks.COLORED_WATER_CAULDRONS.forEach(block -> event.addBlockToPoi(PoiTypeIds.LEATHERWORKER, block.get()));
+        ModBlocks.COLORED_POWDER_SNOW_CAULDRONS.forEach(block -> event.addBlockToPoi(PoiTypeIds.LEATHERWORKER, block.get()));
+        event.addStatesToPoi(PoiTypeIds.HOME, ModBlocks.RGB_BED.get().getStateDefinition().getPossibleStates()
                 .stream().filter(state -> state.getValue(BedBlock.PART) == BedPart.HEAD).collect(ImmutableSet.toImmutableSet()));
 //        event.addStatesToPoi(PoiTypes.HOME, ImmutableList.of(ModBlocks.RGB_BED.get())
 //                .stream()
@@ -128,7 +128,7 @@ public class WorldOfColor {
     }
 
     public void registerCauldronFluidContents(RegisterCauldronFluidContentEvent event) {
-        event.register(ModBlocks.DYED_WATER_CAULDRON.get(), ModFluids.DYED_WATER.get(), FluidType.BUCKET_VOLUME, DyedWaterCauldronBlock.LEVEL);
+        event.register(ModBlocks.DYED_WATER_CAULDRON.get(), ModFluids.DYED_WATER.get(), FluidInstance.BUCKET_VOLUME, DyedWaterCauldronBlock.LEVEL);
     }
 
     public void modifyDefaultComponents(ModifyDefaultComponentsEvent event) {

@@ -1,0 +1,7 @@
+{
+  "break_sound": "worldofcolor:block.potone.break",
+  "fall_sound": "worldofcolor:block.potone.fall",
+  "hit_sound": "worldofcolor:block.potone.hit",
+  "place_sound": "worldofcolor:block.potone.place",
+  "step_sound": "worldofcolor:block.potone.step"
+}

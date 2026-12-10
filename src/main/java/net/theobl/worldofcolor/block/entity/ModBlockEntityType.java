@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.theobl.worldofcolor.WorldOfColor;
 import net.theobl.worldofcolor.block.ModBlocks;
@@ -18,32 +19,32 @@ public class ModBlockEntityType {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, WorldOfColor.MODID);
 
-    public static final Supplier<BlockEntityType<ColoredDecoratedPotBlockEntity>> COLORED_DECORATED_POT = register(
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColoredDecoratedPotBlockEntity>> COLORED_DECORATED_POT = register(
             "colored_decorated_pot",
             ColoredDecoratedPotBlockEntity::new,
             ModBlocks.COLORED_DECORATED_POTS.asList().toArray(DeferredBlock[]::new)
     );
 
-    public static final Supplier<BlockEntityType<ColoredBannerBlockEntity>> RGB_BANNER = register(
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColoredBannerBlockEntity>> RGB_BANNER = register(
             "rgb_banner",
             ColoredBannerBlockEntity::new,
             ModBlocks.RGB_BANNER,
             ModBlocks.RGB_WALL_BANNER
     );
 
-    public static final Supplier<BlockEntityType<DyedWaterLiquidBlockEntity>> DYED_WATER = register(
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DyedWaterLiquidBlockEntity>> DYED_WATER = register(
             "dyed_water",
             DyedWaterLiquidBlockEntity::new,
             ModBlocks.DYED_WATER
     );
 
-    public static final Supplier<BlockEntityType<DyedWaterCauldronBlockEntity>> DYED_WATER_CAULDRON = register(
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DyedWaterCauldronBlockEntity>> DYED_WATER_CAULDRON = register(
             "dyed_water_cauldron",
             DyedWaterCauldronBlockEntity::new,
             Util.copyAndAdd(ModBlocks.COLORED_DYED_WATER_CAULDRONS.asList(), ModBlocks.DYED_WATER_CAULDRON).toArray(DeferredBlock[]::new)
     );
 
-    private static <T extends BlockEntity> Supplier<BlockEntityType<T>> register(String name, BlockEntityType.BlockEntitySupplier<T> factory, DeferredBlock<?>... validBlocks) {
+    private static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> register(String name, BlockEntityType.BlockEntitySupplier<T> factory, DeferredBlock<?>... validBlocks) {
         return BLOCK_ENTITY_TYPES.register(name,
                 () -> new BlockEntityType<>(factory, Arrays.stream(validBlocks).map(DeferredBlock::get).toArray(Block[]::new)));
     }

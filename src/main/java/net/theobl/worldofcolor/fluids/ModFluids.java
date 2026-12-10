@@ -1,78 +1,87 @@
 package net.theobl.worldofcolor.fluids;
 
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Util;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FogType;
+import net.minecraft.world.level.material.WaterFluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.theobl.worldofcolor.WorldOfColor;
 import net.theobl.worldofcolor.block.ModBlocks;
 import net.theobl.worldofcolor.item.ModItems;
 
 public class ModFluids {
-    public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(BuiltInRegistries.FLUID, WorldOfColor.MODID);
-    public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.FLUID_TYPES, WorldOfColor.MODID);
+    public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, WorldOfColor.MODID);
 
-    public static final DeferredHolder<FluidType, FluidType> DYED_WATER_TYPE = FLUID_TYPES.register(
+    public static final DeferredHolder<Fluid, DyedWaterFluid> DYED_WATER = FLUIDS.register(
             "dyed_water",
-            () -> new FluidType(
-                    FluidType.Properties.create()
-                            .descriptionId(ModBlocks.DYED_WATER.get().getDescriptionId())
-                            .fallDistanceModifier(0F)
+            () -> new DyedWaterFluid(
+                    Fluid.Properties.of()
+                            .bucketItem(ModItems.DYED_WATER_BUCKET.key())
+                            .soundEvent(SoundEvents.BUCKET_FILL)
+                            .dripParticle(ParticleTypes.DRIPPING_WATER)
+                            .explosionResistance(100.0F)
+                            .drag(0.8F)
+                            .fogType(FogType.WATER)
+                            .useCameraPositionForFogDetection()
+                            .fallDistanceMultiplier(0.0F)
+//                            .dripstoneTransferProbability(0.17578125)
+                            .pathfindable()
+                            // Neo: apply extended properties
+                            .descriptionId(Util.makeDescriptionId("block", ModBlocks.DYED_WATER.getId()))
                             .canExtinguish(true)
-                            .canConvertToSource(true)
                             .supportsBoating(true)
-                            .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
                             .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
                             .sound(SoundActions.FLUID_VAPORIZE, SoundEvents.FIRE_EXTINGUISH)
-                            .canHydrate(true)
-                            .isWaterLike(true)
+                            .canHydrate(true),
+                    ModBlocks.DYED_WATER
             )
     );
-    public static final DeferredHolder<Fluid, DyedWaterFluid.Source> DYED_WATER = FLUIDS.register(
-            "dyed_water", () -> new DyedWaterFluid.Source(ModFluids.DYED_WATER_PROPERTIES)
-    );
-    public static final DeferredHolder<Fluid, DyedWaterFluid.Flowing> FLOWING_DYED_WATER = FLUIDS.register(
-            "flowing_dyed_water", () -> new DyedWaterFluid.Flowing(ModFluids.DYED_WATER_PROPERTIES)
-    );
-    public static final BaseFlowingFluid.Properties DYED_WATER_PROPERTIES =
-            new BaseFlowingFluid.Properties(DYED_WATER_TYPE, DYED_WATER, FLOWING_DYED_WATER)
-                    .block(ModBlocks.DYED_WATER)
-                    .bucket(ModItems.DYED_WATER_BUCKET);
-    public static final DeferredHolder<FluidType, FluidType> RGB_WATER_TYPE = FLUID_TYPES.register(
+    public static final DeferredHolder<Fluid, BaseFlowingFluid> RGB_WATER = FLUIDS.register(
             "rgb_water",
-            () -> new FluidType(
-                    FluidType.Properties.create()
-                            .descriptionId(ModBlocks.RGB_WATER.get().getDescriptionId())
-                            .fallDistanceModifier(0F)
+            () -> new BaseFlowingFluid(
+                    Fluid.Properties.of()
+                            .bucketItem(ModItems.RGB_WATER_BUCKET.key())
+                            .soundEvent(SoundEvents.BUCKET_FILL)
+                            .dripParticle(ParticleTypes.DRIPPING_WATER)
+                            .explosionResistance(100.0F)
+                            .drag(0.8F)
+                            .fogType(FogType.WATER)
+                            .useCameraPositionForFogDetection()
+                            .fallDistanceMultiplier(0.0F)
+//                            .dripstoneTransferProbability(0.17578125)
+                            .pathfindable()
+                            // Neo: apply extended properties
+                            .descriptionId(Util.makeDescriptionId("block", ModBlocks.RGB_WATER.getId()))
                             .canExtinguish(true)
-                            .canConvertToSource(true)
                             .supportsBoating(true)
-                            .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
                             .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
                             .sound(SoundActions.FLUID_VAPORIZE, SoundEvents.FIRE_EXTINGUISH)
-                            .canHydrate(true)
-                            .isWaterLike(true)
-            )
+                            .canHydrate(true),
+                    ModBlocks.RGB_WATER
+            ) {
+                @Override
+                protected boolean canConvertToSource(ServerLevel level) {
+                    return level.getGameRules().get(GameRules.WATER_SOURCE_CONVERSION);
+                }
+
+                @Override
+                public double getFlowScale(Level level) {
+                    return WaterFluid.FLOW_SCALE;
+                }
+            }
     );
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> RGB_WATER = FLUIDS.register(
-            "rgb_water", () -> new BaseFlowingFluid.Source(ModFluids.RGB_WATER_PROPERTIES)
-    );
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING_RGB_WATER = FLUIDS.register(
-            "flowing_rgb_water", () -> new BaseFlowingFluid.Flowing(ModFluids.RGB_WATER_PROPERTIES)
-    );
-    public static final BaseFlowingFluid.Properties RGB_WATER_PROPERTIES =
-            new BaseFlowingFluid.Properties(RGB_WATER_TYPE, RGB_WATER, FLOWING_RGB_WATER)
-                    .block(ModBlocks.RGB_WATER)
-                    .bucket(ModItems.RGB_WATER_BUCKET);
 
     public static void register(IEventBus eventBus) {
-        FLUID_TYPES.register(eventBus);
         FLUIDS.register(eventBus);
     }
 }

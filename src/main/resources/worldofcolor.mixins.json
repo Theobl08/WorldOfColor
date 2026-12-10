@@ -22,12 +22,13 @@
     "BlockStateDefinitionsMixin",
     "ChestRendererMixin",
     "CopperGolemStatueBlockRendererMixin",
+    "CushionRendererMixin",
+    "EquipmentLayerRendererMixin",
     "ItemFrameRendererMixin",
     "LoomScreenMixin",
     "ShulkerBoxRendererMixin",
     "SpecialModelWrapperMixin",
-    "TerrainParticleMixin",
-    "TextureManagerMixin"
+    "TerrainParticleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,16 +1,15 @@
 package net.theobl.worldofcolor.datagen;
 
 import net.minecraft.advancements.Advancement;
-import net.minecraft.core.Registry;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.data.recipes.*;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.flag.FeatureFlagSet;
@@ -42,10 +41,8 @@ import net.theobl.worldofcolor.block.entity.ModBannerPatterns;
 import net.theobl.worldofcolor.item.ModItems;
 import net.theobl.worldofcolor.item.crafting.ColoredDecoratedPotRecipe;
 import net.theobl.worldofcolor.tags.ModTags;
-import net.theobl.worldofcolor.util.ModUtil;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Set;
 import java.util.stream.Stream;
 
 import static net.theobl.worldofcolor.util.ModUtil.*;
@@ -167,7 +164,7 @@ public class ModRecipeProvider extends RecipeProvider {
                                 new DyeRecipe(
                                         commonInfo,
                                         bookInfo,
-                                        CompoundIngredient.of(DataComponentIngredient.of(DataComponents.POTION_CONTENTS, new PotionContents(Potions.WATER), Items.POTION), Ingredient.of(ModItems.DYED_WATER_BOTTLE)),
+                                        CompoundIngredient.of(DataComponentIngredient.of(DataComponents.POTION_CONTENTS, new PotionContents(Potions.WATER), Items.POTION), Ingredient.of(ModItems.DYED_WATER_BOTTLE.get())),
                                         this.tag(ItemTags.DYES),
                                         new ItemStackTemplate(ModItems.DYED_WATER_BOTTLE))
                 )
@@ -352,5 +349,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 childVariantFamily.getVariants().forEach((childVariant, r) -> this.generateStonecutterRecipe(childVariantFamily, childVariant, base));
             }
         }
+    }
+
+    private Criterion<InventoryChangeTrigger.TriggerInstance> has(DeferredItem<? extends Item> item) {
+        return has(item.get());
     }
 }

@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "worldofcolor:entity/cushion/rgb_cushion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "worldofcolor:entity/equipment/happy_ghast_body/rgb_harness"
+    }
+  ]
+}

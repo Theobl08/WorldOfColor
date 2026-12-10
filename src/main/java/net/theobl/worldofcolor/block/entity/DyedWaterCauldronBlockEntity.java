@@ -1,19 +1,16 @@
 package net.theobl.worldofcolor.block.entity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.DyeItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -26,6 +23,7 @@ public class DyedWaterCauldronBlockEntity extends BlockEntity {
      * Mirror {@link net.minecraft.data.worldgen.biome.OverworldBiomes#NORMAL_WATER_COLOR}
      */
     private static final int NORMAL_WATER_COLOR = 4159204;
+    private static final ColorCollection<Integer> DYE_COLORS = CommonColors.TEXTURE_TINT_COLORS;
     private int waterColor;
     public DyedWaterCauldronBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntityType.DYED_WATER_CAULDRON.get(), pos, blockState);
@@ -40,7 +38,7 @@ public class DyedWaterCauldronBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         return saveWithoutMetadata(provider);
     }
 
@@ -74,7 +72,7 @@ public class DyedWaterCauldronBlockEntity extends BlockEntity {
     }
 
     public void setWaterColor(DyeColor dyeColor) {
-        this.waterColor = dyeColor.getTextureDiffuseColor();
+        this.waterColor = DYE_COLORS.pick(dyeColor);
         this.setChanged();
     }
 
@@ -98,7 +96,7 @@ public class DyedWaterCauldronBlockEntity extends BlockEntity {
         colorCount++;
 
         // Apply the new DyeColor's color
-        int color = dyeColor.getTextureDiffuseColor();
+        int color = DYE_COLORS.pick(dyeColor);
         red = ARGB.red(color);
         green = ARGB.green(color);
         blue = ARGB.blue(color);

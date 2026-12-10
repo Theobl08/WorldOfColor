@@ -29,7 +29,7 @@ public class DyedWaterLiquidBlock extends LiquidBlock implements EntityBlock {
     @Override
     public ItemStack pickupBlock(@Nullable LivingEntity user, LevelAccessor level, BlockPos pos, BlockState state) {
         if (state.getValue(LEVEL) == 0) {
-            ItemStack result = new ItemStack(this.fluid.getBucket());
+            ItemStack result = this.fluid.getBucket(level, pos, level.getFluidState(pos));
             if(level.getBlockEntity(pos) instanceof DyedWaterLiquidBlockEntity blockEntity) {
                 result.set(DataComponents.DYED_COLOR, blockEntity.getColor());
             }

@@ -10,6 +10,7 @@ import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.theobl.worldofcolor.WorldOfColor;
 import net.theobl.worldofcolor.block.entity.ModBannerPatterns;
+import net.theobl.worldofcolor.sounds.ModSoundType;
 import net.theobl.worldofcolor.worldgen.ModBiomeModifiers;
 import net.theobl.worldofcolor.worldgen.ModTreeFeatures;
 import net.theobl.worldofcolor.worldgen.ModVegetationFeatures;
@@ -28,6 +29,7 @@ public class DataGenerators {
         })
                 .add(Registries.PLACED_FEATURE, ModVegetationPlacements::bootstrap)
                 .add(Registries.BANNER_PATTERN, ModBannerPatterns::bootstrap)
+                .add(Registries.BLOCK_SOUND_SET, ModSoundType::bootstrap)
                 .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap)
                 .lootTable(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK))
                 .recipe(ModRecipeProvider::new);

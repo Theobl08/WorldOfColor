@@ -182,7 +182,7 @@ public class ColoredBannerRenderer extends BannerRenderer {
             SpriteId sprite,
             DyeColor color
     ) {
-        int i = color.getTextureDiffuseColor();
+        int diffuseColor = DYED_PATTERN_COLOR.pick(color);
         nodeCollector.submitModel(
                 flagModel,
                 sway,
@@ -190,7 +190,7 @@ public class ColoredBannerRenderer extends BannerRenderer {
                 sprite.renderType(RenderTypes::bannerPattern),
                 packedLight,
                 packedOverlay,
-                i,
+                diffuseColor,
                 sprites.get(sprite),
                 0
         );

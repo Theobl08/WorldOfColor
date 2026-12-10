@@ -6,5 +6,5 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.theobl.worldofcolor.WorldOfColor;
 
 public class ModWoodType {
-    public static final ColorCollection<WoodType> COLORED_WOODS = ColorCollection.NAMES.map(color -> WoodType.register(new WoodType(WorldOfColor.MODID + ":" + color, BlockSetType.OAK)));
+    public static final ColorCollection<WoodType> COLORED_WOODS = ColorCollection.NAMES.map(color -> new WoodType(WorldOfColor.MODID + ":" + color, BlockSetType.DEFAULT_WOOD));
 }

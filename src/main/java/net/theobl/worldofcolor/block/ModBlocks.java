@@ -5,6 +5,7 @@ import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.biome.Biome;
@@ -78,7 +79,7 @@ public class ModBlocks {
             ModBlocks::registerBlock,
             (color, p) -> new LightningRodBlock(p),
             (color, p) -> new WeatheringLightningRodBlock(WeatherState.UNAFFECTED, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHTNING_ROD.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHTNING_ROD.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final DeferredBlock<Block> LIGHT_GRAY_TULIP = registerFlowerBlock(
             "light_gray_tulip",
@@ -144,11 +145,11 @@ public class ModBlocks {
             createSimpleColored("sapling"),
             ModBlocks::registerFlowerBlock,
             (color, p) -> new SaplingBlock(ModTreeGrower.COLORED_TREES.pick(color), p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColorCollection<DeferredBlock<Block>> COLORED_LEAVES = registerColored(
             "leaves",
-            (color, p) -> new UntintedParticleLeavesBlock(0.01F, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, color.getTextureDiffuseColor()), AmbientLeavesBlockSoundPlayer.noAmbientSound(), p),
+            (color, p) -> new UntintedParticleLeavesBlock(0.01F, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, CommonColors.TEXTURE_TINT_COLORS.pick(color)), Optional.empty(), p),
             BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
     );
     public static final ColorCollection<DeferredBlock<Block>> COLORED_LOGS = registerColored(
@@ -165,13 +166,13 @@ public class ModBlocks {
             createSimpleColored("log").map(name -> "stripped_" + name),
             ModBlocks::registerBlock,
             (color, p) -> new RotatedPillarBlock(p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColorCollection<DeferredBlock<Block>> COLORED_STRIPPED_WOODS = ColorCollectionUtil.registerBlocks(
             createSimpleColored("wood").map(name -> "stripped_" + name),
             ModBlocks::registerBlock,
             (color, p) -> new RotatedPillarBlock(p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColorCollection<DeferredBlock<Block>> COLORED_PLANKS = registerColored(
             "planks",
@@ -196,22 +197,22 @@ public class ModBlocks {
     );
     public static final ColorCollection<DeferredBlock<Block>> COLORED_DOORS = registerColored(
             "door",
-            p -> new DoorBlock(BlockSetType.OAK, p),
+            p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
             BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)
     );
     public static final ColorCollection<DeferredBlock<Block>> COLORED_TRAPDOORS = registerColored(
             "trapdoor",
-            p -> new TrapDoorBlock(BlockSetType.OAK, p),
+            p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
             BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR)
     );
     public static final ColorCollection<DeferredBlock<Block>> COLORED_PRESSURE_PLATES = registerColored(
             "pressure_plate",
-            p -> new PressurePlateBlock(BlockSetType.OAK, p),
+            p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
             BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE)
     );
     public static final ColorCollection<DeferredBlock<Block>> COLORED_BUTTONS = registerColored(
             "button",
-            p -> new ButtonBlock(BlockSetType.OAK, 30, p),
+            p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p),
             BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON)
     );
     public static final ColorCollection<DeferredBlock<Block>> COLORED_SIGNS = registerColored(
@@ -248,98 +249,98 @@ public class ModBlocks {
             ModBlocks::registerBlock,
             (color, p) -> new Block(p),
             (color, p) -> new WeatheringCopperFullBlock(WeatherState.UNAFFECTED, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_CHISELED_COPPER = ColoringColorCollection.registerBlocks(
             createSimpleCopper("chiseled_copper"),
             ModBlocks::registerBlock,
             (color, p) -> new Block(p),
             (color, p) -> new WeatheringCopperFullBlock(WeatherState.UNAFFECTED, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_COPPER_GRATES = ColoringColorCollection.registerBlocks(
             createSimpleCopper("copper_grate"),
             ModBlocks::registerBlock,
             (color, p) -> new WaterloggedTransparentBlock(p),
             (color, p) -> new WeatheringCopperGrateBlock(WeatherState.UNAFFECTED, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_GRATE.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_GRATE.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_CUT_COPPER = ColoringColorCollection.registerBlocks(
             createSimpleCopper("cut_copper"),
             ModBlocks::registerBlock,
             (color, p) -> new Block(p),
             (color, p) -> new WeatheringCopperFullBlock(WeatherState.UNAFFECTED, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_CUT_COPPER_STAIRS = ColoringColorCollection.registerBlocks(
             createSimpleCopper("cut_copper_stairs"),
             ModBlocks::registerBlock,
             (color, p) -> new StairBlock(COLORED_CUT_COPPER.waxed().pick(color).get().defaultBlockState(), p),
             (color, p) -> new WeatheringCopperStairBlock(WeatherState.UNAFFECTED, COLORED_CUT_COPPER.coloring().pick(color).get().defaultBlockState(), p),
-            color -> BlockBehaviour.Properties.ofFullCopy(COLORED_CUT_COPPER.coloring().pick(color).get()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(COLORED_CUT_COPPER.coloring().pick(color).get()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_CUT_COPPER_SLABS = ColoringColorCollection.registerBlocks(
             createSimpleCopper("cut_copper_slab"),
             ModBlocks::registerBlock,
             (color, p) -> new SlabBlock(p),
             (color, p) -> new WeatheringCopperSlabBlock(WeatherState.UNAFFECTED, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_COPPER_DOORS = ColoringColorCollection.registerBlocks(
             createSimpleCopper("copper_door"),
             ModBlocks::registerBlock,
             (color, p) -> new DoorBlock(BlockSetType.COPPER, p),
             (color, p) -> new WeatheringCopperDoorBlock(BlockSetType.COPPER, WeatherState.UNAFFECTED, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_DOOR.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_DOOR.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_COPPER_TRAPDOORS = ColoringColorCollection.registerBlocks(
             createSimpleCopper("copper_trapdoor"),
             ModBlocks::registerBlock,
             (color, p) -> new TrapDoorBlock(BlockSetType.COPPER, p),
             (color, p) -> new WeatheringCopperTrapDoorBlock(BlockSetType.COPPER, WeatherState.UNAFFECTED, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_TRAPDOOR.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_TRAPDOOR.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_COPPER_BULBS = ColoringColorCollection.registerBlocks(
             createSimpleCopper("copper_bulb"),
             ModBlocks::registerBlock,
             (color, p) -> new CopperBulbBlock(p),
             (color, p) -> new WeatheringCopperBulbBlock(WeatherState.UNAFFECTED, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BULB.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BULB.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_COPPER_BARS = ColoringColorCollection.registerBlocks(
             createSimpleCopper("copper_bars"),
             ModBlocks::registerBlock,
             (color, p) -> new IronBarsBlock(p),
             (color, p) -> new WeatheringCopperBarsBlock(WeatherState.UNAFFECTED, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BARS.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BARS.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_COPPER_CHAINS = ColoringColorCollection.registerBlocks(
             createSimpleCopper("copper_chain"),
             ModBlocks::registerBlock,
             (color, p) -> new ChainBlock(p),
             (color, p) -> new WeatheringCopperChainBlock(WeatherState.UNAFFECTED, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_CHAIN.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_CHAIN.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_COPPER_LANTERNS = ColoringColorCollection.registerBlocks(
             createSimpleCopper("copper_lantern"),
             ModBlocks::registerBlock,
             (color, p) -> new LanternBlock(p),
             (color, p) -> new WeatheringLanternBlock(WeatherState.UNAFFECTED, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_LANTERN.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_LANTERN.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_COPPER_CHESTS = ColoringColorCollection.registerBlocks(
             createSimpleCopper("copper_chest"),
             ModBlocks::registerBlock,
             (color, p) -> new CopperChestBlock(WeatherState.OXIDIZED, SoundEvents.COPPER_CHEST_OPEN, SoundEvents.COPPER_CHEST_CLOSE, p),
             (color, p) -> new WeatheringCopperChestBlock(WeatherState.OXIDIZED, SoundEvents.COPPER_CHEST_OPEN, SoundEvents.COPPER_CHEST_CLOSE, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_CHEST.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_CHEST.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColoringColorCollection<DeferredBlock<Block>> COLORED_COPPER_GOLEM_STATUES = ColoringColorCollection.registerBlocks(
             createSimpleCopper("copper_golem_statue"),
             BLOCKS::registerBlock,
             (color, p) -> new ColoredCopperGolemStatueBlock(WeatherState.OXIDIZED, color, p),
             (color, p) -> new ColoredWeatheringCopperGolemStatueBlock(WeatherState.OXIDIZED, color, p),
-            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_GOLEM_STATUE.weathering().unaffected()).mapColor(color)
+            color -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_GOLEM_STATUE.weathering().unaffected()).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
     );
     public static final ColorCollection<DeferredBlock<Block>> COLORED_CAULDRONS = registerColored(
             "cauldron",
@@ -457,7 +458,7 @@ public class ModBlocks {
             ModBlocks::registerBlock,
             StainedGlassBlock::new,
             color -> BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS.white())
-                    .mapColor(color)
+                    .mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
                     .strength(10.0F, 9.0F)
                     .sound(ModSoundType.LEGACY_GLASS)
     );
@@ -473,7 +474,7 @@ public class ModBlocks {
             ModBlocks::registerBlock,
             StainedGlassPaneBlock::new,
             color -> BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.white())
-                    .mapColor(color)
+                    .mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
                     .strength(10.0F, 9.0F)
                     .sound(ModSoundType.LEGACY_GLASS)
     );
@@ -640,7 +641,7 @@ public class ModBlocks {
                     createSimpleColored("potted_" + plant.identifier().getPath()),
                     BLOCKS::registerBlock,
                     (color, p) -> new ColoredFlowerPotBlock(COLORED_FLOWER_POTS.pick(color), DeferredBlock.createBlock(plant), color, p),
-                    color -> BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT).mapColor(color).randomTicks()
+                    color -> BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color)).randomTicks()
             ));
         }
         return pottedPlants;
@@ -660,7 +661,7 @@ public class ModBlocks {
                 createSimpleColored(key),
                 register,
                 block,
-                properties::mapColor
+                color -> properties.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
         );
     }
 
