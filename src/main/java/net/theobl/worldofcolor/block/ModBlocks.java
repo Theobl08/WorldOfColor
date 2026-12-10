@@ -11,7 +11,6 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -24,7 +23,7 @@ import net.theobl.worldofcolor.WorldOfColor;
 import net.theobl.worldofcolor.block.grower.ModTreeGrower;
 import net.theobl.worldofcolor.fluids.ModFluids;
 import net.theobl.worldofcolor.item.ModItems;
-import net.theobl.worldofcolor.sounds.ModSoundType;
+import net.theobl.worldofcolor.block.sounds.ModBlockSoundSets;
 import net.theobl.worldofcolor.util.ColorCollectionUtil;
 import org.apache.commons.lang3.function.TriFunction;
 
@@ -443,7 +442,7 @@ public class ModBlocks {
                     BlockBehaviour.Properties.of()
                             .instrument(NoteBlockInstrument.BANJO)
                             .strength(2.0F)
-                            .sound(ModSoundType.POTONE)
+                            .sound(ModBlockSoundSets.POTONE)
                             .ignitedByLava()
     );
     public static final DeferredBlock<Block> HARDENED_GLASS = registerBlock(
@@ -451,7 +450,7 @@ public class ModBlocks {
             TransparentBlock::new,
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
                     .strength(10.0F, 9.0F)
-                    .sound(ModSoundType.LEGACY_GLASS)
+                    .sound(ModBlockSoundSets.LEGACY_GLASS)
     );
     public static final ColorCollection<DeferredBlock<Block>> HARDENED_STAINED_GLASS = ColorCollectionUtil.registerBlocks(
             ColorCollection.NAMES.map(color -> "hardened_" + color + "_stained_glass"),
@@ -460,14 +459,14 @@ public class ModBlocks {
             color -> BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS.white())
                     .mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
                     .strength(10.0F, 9.0F)
-                    .sound(ModSoundType.LEGACY_GLASS)
+                    .sound(ModBlockSoundSets.LEGACY_GLASS)
     );
     public static final DeferredBlock<Block> HARDENED_GLASS_PANE = registerBlock(
             "hardened_glass_pane",
             IronBarsBlock::new,
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS_PANE)
                     .strength(10.0F, 9.0F)
-                    .sound(ModSoundType.LEGACY_GLASS)
+                    .sound(ModBlockSoundSets.LEGACY_GLASS)
     );
     public static final ColorCollection<DeferredBlock<Block>> HARDENED_STAINED_GLASS_PANE = ColorCollectionUtil.registerBlocks(
             ColorCollection.NAMES.map(color -> "hardened_" + color + "_stained_glass_pane"),
@@ -476,7 +475,7 @@ public class ModBlocks {
             color -> BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.white())
                     .mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
                     .strength(10.0F, 9.0F)
-                    .sound(ModSoundType.LEGACY_GLASS)
+                    .sound(ModBlockSoundSets.LEGACY_GLASS)
     );
     public static final DeferredBlock<Block> RGB_WOOL = registerBlock(
             "rgb_wool",

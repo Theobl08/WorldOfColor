@@ -1,12 +1,13 @@
-package net.theobl.worldofcolor.sounds;
+package net.theobl.worldofcolor.block.sounds;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.theobl.worldofcolor.WorldOfColor;
+import net.theobl.worldofcolor.sounds.ModSoundEvents;
 
-public class ModSoundType {
+public class ModBlockSoundSets {
     public static final ResourceKey<BlockSoundSet> POTONE = key("potone");
     public static final ResourceKey<BlockSoundSet> LEGACY_GLASS = key("legacy_glass");
 
