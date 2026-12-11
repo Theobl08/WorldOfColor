@@ -8,6 +8,7 @@ import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.InsideBlockEffectType;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -30,56 +31,14 @@ public class DyedWaterFluid extends BaseFlowingFluid {
     }
 
     @Override
-    protected void spread(ServerLevel level, BlockPos pos, BlockState state, FluidState fluidState) {
-        if (!fluidState.isEmpty()) {
-            BlockPos belowPos = pos.below();
-            BlockState belowState = level.getBlockState(belowPos);
-            FluidState belowFluid = belowState.getFluidState();
-            if (this.canMaybePassThrough(level, pos, state, Direction.DOWN, belowPos, belowState, belowFluid)) {
-                FluidState newBelowFluid = this.getNewLiquid(level, belowPos, belowState);
-                if (belowFluid.canBeReplacedWith(level, belowPos, newBelowFluid, Direction.DOWN)
-                        && canHoldSpecificFluid(level, belowPos, belowState, newBelowFluid)) {
-                    this.spreadTo(level, belowPos, belowState, Direction.DOWN, newBelowFluid);
-                    if (this.sourceNeighborCount(level, pos) >= 3) {
-                        this.spreadToSides(level, pos, fluidState, state);
-                    }
+    protected void spreadTo(LevelAccessor level, BlockPos pos, BlockState state, Direction direction, FluidState target) {
+        super.spreadTo(level, pos, state, direction, target);
 
-                    if(level.getBlockEntity(pos) instanceof DyedWaterLiquidBlockEntity blockEntity
-                            && level.getBlockEntity(belowPos) instanceof DyedWaterLiquidBlockEntity belowBlockEntity
-                            && belowBlockEntity.getColor() == DyedWaterLiquidBlockEntity.NORMAL_WATER_COLOR) {
-                        belowBlockEntity.setColor(blockEntity.getColor());
-                    }
+        if(level.getBlockEntity(pos) instanceof DyedWaterLiquidBlockEntity blockEntity) {
+            BlockPos sourcePos = pos.relative(direction.getOpposite());
 
-                    return;
-                }
-            }
-
-            if (fluidState.isSource() || !this.isWaterHole(level, pos, state, belowPos, belowState)) {
-                this.spreadToSides(level, pos, fluidState, state);
-            }
-        }
-    }
-
-    private void spreadToSides(ServerLevel level, BlockPos pos, FluidState fluidState, BlockState state) {
-        int neighbor = fluidState.getAmount() - this.getDropOff(level);
-        if (fluidState.isFalling()) {
-            neighbor = 7;
-        }
-
-        if (neighbor > 0) {
-            Map<Direction, FluidState> spreads = this.getSpread(level, pos, state);
-
-            for (Map.Entry<Direction, FluidState> entry : spreads.entrySet()) {
-                Direction spread = entry.getKey();
-                FluidState newNeighborFluid = entry.getValue();
-                BlockPos neighborPos = pos.relative(spread);
-                this.spreadTo(level, neighborPos, level.getBlockState(neighborPos), spread, newNeighborFluid);
-
-                if(level.getBlockEntity(pos) instanceof DyedWaterLiquidBlockEntity blockEntity
-                        && level.getBlockEntity(neighborPos) instanceof DyedWaterLiquidBlockEntity neighborBlockEntity
-                        && neighborBlockEntity.getColor() == DyedWaterLiquidBlockEntity.NORMAL_WATER_COLOR) {
-                    neighborBlockEntity.setColor(blockEntity.getColor());
-                }
+            if(level.getBlockEntity(sourcePos) instanceof DyedWaterLiquidBlockEntity sourceBlockEntity) {
+                blockEntity.setColor(sourceBlockEntity.getColor());
             }
         }
     }
