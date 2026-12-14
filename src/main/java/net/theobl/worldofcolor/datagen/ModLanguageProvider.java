@@ -32,7 +32,7 @@ public class ModLanguageProvider extends LanguageProvider {
     List<String> translatedKeys = new ArrayList<>();
 
     public ModLanguageProvider(PackOutput output) {
-        super(output, WorldOfColor.MODID, "en_us");
+        super(output, "en_us");
     }
 
     @Override

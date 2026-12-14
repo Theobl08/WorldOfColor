@@ -13,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModFluidTagsProvider extends FluidTagsProvider {
     public ModFluidTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, WorldOfColor.MODID);
+        super(output, lookupProvider);
     }
 
     @Override

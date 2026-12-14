@@ -7,7 +7,7 @@ import net.theobl.worldofcolor.sounds.ModSoundEvents;
 
 public class ModSoundDefinitionsProvider extends SoundDefinitionsProvider {
     protected ModSoundDefinitionsProvider(PackOutput output) {
-        super(output, WorldOfColor.MODID);
+        super(output);
     }
 
     @Override

@@ -11,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModFeatureTagsProvider extends FeatureTagsProvider {
     public ModFeatureTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, WorldOfColor.MODID);
+        super(output, lookupProvider);
     }
 
     @Override

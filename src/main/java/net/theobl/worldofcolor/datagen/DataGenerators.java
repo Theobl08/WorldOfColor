@@ -33,18 +33,19 @@ public class DataGenerators {
     }
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
-        event.createBlockAndItemTags(ModBlockTagsProvider::new, ModItemTagsProvider::new);
-        event.createProvider(ModBannerPatternTagsProvider::new);
-        event.createProvider(ModEntityTypeTagsProvider::new);
-        event.createProvider(ModFluidTagsProvider::new);
-        event.createProvider(ModFeatureTagsProvider::new);
-        event.createProvider(ModDataMapProvider::new);
+        event.addProvider(ModBlockTagsProvider::new);
+        event.addProvider(ModItemTagsProvider::new);
+        event.addProvider(ModBannerPatternTagsProvider::new);
+        event.addProvider(ModEntityTypeTagsProvider::new);
+        event.addProvider(ModFluidTagsProvider::new);
+        event.addProvider(ModFeatureTagsProvider::new);
+        event.addProvider(ModDataMapProvider::new);
 
-        event.createProvider(ModModelProvider::new);
-        event.createProvider(ModSpriteSourceProvider::new);
-        event.createProvider(ModLanguageProvider::new);
-        event.createProvider(ModSoundDefinitionsProvider::new);
-        event.createProvider(ModEquipmentAssetProvider::new);
-        event.createProvider(ResourceMetadataProvider::new);
+        event.addProvider(ModModelProvider::new);
+        event.addProvider(ModSpriteSourceProvider::new);
+        event.addProvider(ModLanguageProvider::new);
+        event.addProvider(ModSoundDefinitionsProvider::new);
+        event.addProvider(ModEquipmentAssetProvider::new);
+        event.addProvider(ResourceMetadataProvider::new);
     }
 }

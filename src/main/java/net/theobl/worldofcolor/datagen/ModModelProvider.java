@@ -43,7 +43,7 @@ public class ModModelProvider extends ModelProvider {
     private static final ColorCollection<Identifier> COLORED_COPPER_CHESTS_TEXTURES = ColorCollection.NAMES
             .map(color -> WorldOfColor.asResource("copper_" + color));
     public ModModelProvider(PackOutput output) {
-        super(output, WorldOfColor.MODID);
+        super(output);
         this.blockStatePathProvider = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "blockstates");
     }
 

@@ -12,7 +12,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModSpriteSourceProvider extends SpriteSourceProvider {
     public ModSpriteSourceProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, WorldOfColor.MODID);
+        super(output, lookupProvider);
     }
 
     @Override

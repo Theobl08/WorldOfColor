@@ -15,7 +15,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
     public ModEntityTypeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-        super(output, provider, WorldOfColor.MODID);
+        super(output, provider);
     }
 
     @Override

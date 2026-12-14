@@ -11,7 +11,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColorCollection;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.theobl.worldofcolor.WorldOfColor;
@@ -26,10 +26,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 
-public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
-    public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-                               CompletableFuture<TagLookup<Block>> blockTags) {
-        super(output, lookupProvider, blockTags, WorldOfColor.MODID);
+public class ModItemTagsProvider extends ItemTagsProvider {
+    public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, lookupProvider);
     }
 
     @Override
@@ -44,67 +43,10 @@ public class ModItemTagsProvider extends BlockTagCopyingItemTagProvider {
     @SuppressWarnings("deprecation")
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        this.copy(BlockItemTags.WOOL);
-        this.copy(BlockItemTags.WOOL_STAIRS);
-        this.copy(BlockItemTags.WOOL_SLABS);
-        this.copy(BlockItemTags.WOOL_CARPETS);
-        this.copy(BlockItemTags.SAPLINGS);
-        this.copy(BlockItemTags.LEAVES);
-        this.copy(BlockItemTags.LOGS_THAT_BURN);
-        this.copy(BlockItemTags.PLANKS);
-        this.copy(BlockItemTags.WOODEN_STAIRS);
-        this.copy(BlockItemTags.WOODEN_SLABS);
-        this.copy(BlockItemTags.WOODEN_FENCES);
-        this.copy(BlockItemTags.FENCE_GATES);
-        this.copy(BlockItemTags.WOODEN_DOORS);
-        this.copy(BlockItemTags.WOODEN_TRAPDOORS);
-        this.copy(BlockItemTags.WOODEN_PRESSURE_PLATES);
-        this.copy(BlockItemTags.WOODEN_BUTTONS);
-        this.copy(BlockItemTags.SIGNS);
-        this.copy(BlockItemTags.HANGING_SIGNS);
-        this.copy(BlockItemTags.WOODEN_SHELVES);
-
-        this.copy(BlockItemTags.STAIRS);
-        this.copy(BlockItemTags.SLABS);
-        this.copy(BlockItemTags.WALLS);
-        this.copy(BlockItemTags.DOORS);
-        this.copy(BlockItemTags.TRAPDOORS);
-
-        this.copy(BlockItemTags.BARS);
-        this.copy(BlockItemTags.CHAINS);
-        this.copy(BlockItemTags.LANTERNS);
-        this.copy(BlockItemTags.LIGHTNING_RODS);
-        this.copy(BlockItemTags.COPPER_CHESTS);
-        this.copy(BlockItemTags.COPPER_GOLEM_STATUES);
-
-        this.copy(BlockItemTags.SMALL_FLOWERS);
-        this.copy(BlockItemTags.BEE_FOOD);
-
-        this.copy(BlockItemTags.TERRACOTTA);
-        this.copy(BlockItemTags.CANDLES);
-        this.copy(BlockItemTags.BEDS);
+        new ModBlockItemTagsProvider(tag -> ModBlockItemTagsProvider.wrapForItems(this.tag(tag))).run();
         this.tag(ItemTags.BANNERS).add(ModItems.RGB_BANNER);
-        this.copy(BlockItemTags.SHULKER_BOXES);
         this.tag(Tags.Items.SHULKER_BOXES).add(ModItems.RGB_SHULKER_BOX).add(ModItems.MISSINGNO_SHULKER_BOX);
-        this.copy(BlockItemTags.CONCRETE);
-        this.copy(BlockItemTags.CONCRETE_STAIRS);
-        this.copy(BlockItemTags.CONCRETE_SLABS);
-        this.copy(BlockItemTags.CONCRETE_POWDERS);
         this.tag(Tags.Items.CONCRETE_POWDERS).add(ModBlocks.RGB_CONCRETE_POWDER.asItem().builtInRegistryHolder().key()).add(ModBlocks.MISSINGNO_CONCRETE_POWDER.asItem().builtInRegistryHolder().key());
-
-        this.copy(Tags.BlockItems.STRIPPED_LOGS);
-        this.copy(Tags.BlockItems.STRIPPED_WOODS);
-        this.copy(Tags.BlockItems.FENCE_GATES_WOODEN);
-        this.copy(Tags.BlockItems.STORAGE_BLOCKS_SLIME);
-        this.copy(Tags.BlockItems.CONCRETES);
-        this.copy(Tags.BlockItems.GLAZED_TERRACOTTAS);
-        this.copy(BlockItemTags.GLAZED_TERRACOTTA);
-        this.copy(Tags.BlockItems.GLASS_BLOCKS_CHEAP);
-        this.copy(Tags.BlockItems.GLASS_PANES);
-        this.copy(Tags.BlockItems.GLASS_BLOCKS_COLORLESS);
-        this.copy(Tags.BlockItems.GLASS_PANES_COLORLESS);
-
-        ColorCollection.zipApply(ModTags.Blocks.COLORED_LOGS, ModTags.Items.COLORED_LOGS, this::copy);
 
         this.tag(ItemTags.CUSHIONS).add(ModItems.RGB_CUSHION).add(ModItems.MISSINGNO_CUSHION);
         this.tag(ItemTags.BUNDLES).add(ModItems.RGB_BUNDLE).add(ModItems.MISSINGNO_BUNDLE);
