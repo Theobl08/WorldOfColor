@@ -21,6 +21,9 @@ import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.resources.model.sprite.AtlasManager;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.TypedInstance;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
@@ -35,6 +38,7 @@ import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.DecoratedPotBlock;
 import net.minecraft.world.level.block.WallBannerBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.api.distmarker.Dist;
@@ -222,6 +226,11 @@ public class WorldOfColorClient {
                                     return ARGB.opaque(blockEntity.getColor().rgb());
                                 }
                                 return FluidTintSource.super.colorInWorld(fluidState, blockState, level, pos);
+                            }
+
+                            @Override
+                            public <T extends TypedInstance<Fluid> & DataComponentGetter> int colorAsStack(T stack) {
+                                return ARGB.opaque(stack.getOrDefault(DataComponents.DYED_COLOR, DyedWaterLiquidBlockEntity.NORMAL_WATER_COLOR).rgb());
                             }
                         })
         );

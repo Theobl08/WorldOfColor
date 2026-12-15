@@ -13,6 +13,8 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
+import net.neoforged.neoforge.fluids.FluidInstance;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.theobl.worldofcolor.block.entity.DyedWaterLiquidBlockEntity;
 import org.jspecify.annotations.Nullable;
 
@@ -22,21 +24,16 @@ public class DyedWaterLiquidBlock extends LiquidBlock implements EntityBlock {
     }
 
     @Override
-    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
-    }
-
-    @Override
-    public ItemStack pickupBlock(@Nullable LivingEntity user, LevelAccessor level, BlockPos pos, BlockState state) {
+    public FluidStack pickupFluid(@Nullable LivingEntity user, Level level, BlockPos pos, BlockState state) {
         if (state.getValue(LEVEL) == 0) {
-            ItemStack result = this.fluid.getBucket(level, pos, level.getFluidState(pos));
+            FluidStack result = new FluidStack(this.fluid, FluidInstance.BUCKET_VOLUME);
             if(level.getBlockEntity(pos) instanceof DyedWaterLiquidBlockEntity blockEntity) {
                 result.set(DataComponents.DYED_COLOR, blockEntity.getColor());
             }
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), UPDATE_NEIGHBORS | UPDATE_CLIENTS | UPDATE_IMMEDIATE);
             return result;
         } else {
-            return ItemStack.EMPTY;
+            return FluidStack.EMPTY;
         }
     }
 

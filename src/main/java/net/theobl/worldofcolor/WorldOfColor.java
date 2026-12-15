@@ -27,6 +27,7 @@ import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.RegisterCauldronFluidContentEvent;
+import net.neoforged.neoforge.transfer.fluid.BucketResourceHandler;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import net.theobl.worldofcolor.block.DyedWaterCauldronBlock;
 import net.theobl.worldofcolor.block.ModBlocks;
@@ -125,6 +126,7 @@ public class WorldOfColor {
 
     public void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntityType.COLORED_DECORATED_POT.get(), (container, side) -> VanillaContainerWrapper.of(container));
+        event.registerItem(Capabilities.Fluid.ITEM, (_, access) -> new BucketResourceHandler(access), ModItems.DYED_WATER_BUCKET);
     }
 
     public void registerCauldronFluidContents(RegisterCauldronFluidContentEvent event) {
