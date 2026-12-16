@@ -16,7 +16,8 @@
     "LayeredCauldronBlockMixin",
     "LoomMenuMixin",
     "MapColorMixin",
-    "ShulkerBoxBlockMixin"
+    "ShulkerBoxBlockMixin",
+    "jade.DisplayHelperMixin"
   ],
   "client": [
     "BlockStateDefinitionsMixin",
