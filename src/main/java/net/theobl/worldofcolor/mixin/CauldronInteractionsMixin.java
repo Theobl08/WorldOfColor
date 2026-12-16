@@ -30,8 +30,7 @@ public abstract class CauldronInteractionsMixin {
         if(!level.isClientSide()) {
             Item item = itemInHand.getItem();
             Block cauldron = level.getBlockState(pos).getBlock();
-            if(cauldron instanceof AbstractCauldronBlock && cauldron instanceof ColoredBlock coloredBlock) {
-                DyeColor color = coloredBlock.getColor();
+            if(cauldron instanceof AbstractCauldronBlock && cauldron instanceof ColoredBlock coloredBlock && coloredBlock.getColor() instanceof DyeColor color) {
                 if (item == Items.WATER_BUCKET) {
                     return ModBlocks.COLORED_WATER_CAULDRONS.pick(color).get().defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3);
                 } else if (item == Items.LAVA_BUCKET) {
