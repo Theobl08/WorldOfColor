@@ -22,6 +22,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
 
 public class ModBlockTagsProvider extends BlockTagsProvider {
     public ModBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
@@ -50,16 +51,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 this.tag(BlockTags.NEEDS_STONE_TOOL).add(block);
             }
 
-            if (block.get() instanceof WallSignBlock) {
-                this.tag(BlockTags.WALL_SIGNS).add(block);
-            }
-            else if (block.get() instanceof WallHangingSignBlock) {
-                this.tag(BlockTags.WALL_HANGING_SIGNS).add(block);
-            }
-            else if (block.get() instanceof FlowerPotBlock) {
+            if (block.get() instanceof FlowerPotBlock) {
                 this.tag(BlockTags.FLOWER_POTS).add(block);
             }
         }
+        this.tag(BlockTags.WALL_SIGNS).addAll(ModBlocks.COLORED_WALL_SIGNS);
+        this.tag(BlockTags.WALL_HANGING_SIGNS).addAll(ModBlocks.COLORED_WALL_HANGING_SIGNS);
+
         this.tag(BlockTags.BLOCKS_MOTION_NO_LEAVES)
                 .add(ModBlocks.RGB_STAINED_GLASS, ModBlocks.MISSINGNO_STAINED_GLASS)
                 .add(ModBlocks.RGB_STAINED_GLASS_PANE, ModBlocks.MISSINGNO_STAINED_GLASS_PANE)
