@@ -1,15 +1,14 @@
 package net.theobl.worldofcolor.block;
 
+import com.google.common.collect.ImmutableList;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.ColorCollection;
-import net.minecraft.world.level.block.WeatheringCopper;
-import net.minecraft.world.level.block.WeatheringCopperCollection;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import org.apache.commons.lang3.function.TriFunction;
 
+import java.util.List;
 import java.util.function.*;
 
 // When ColorCollection meets WeatheringCopperCollection
@@ -20,7 +19,7 @@ import java.util.function.*;
  * @param waxed A {@link ColorCollection} which keep its color (like waxed copper keeping its oxidization state)
  * @param <T>
  */
-public record ColoringColorCollection<T>(ColorCollection<T> coloring, ColorCollection<T> waxed) {
+public record ColoringColorCollection<T>(ColorCollection<T> coloring, ColorCollection<T> waxed) implements Group<T> {
     public static final ColoringColorCollection<String> PREFIXES = new ColoringColorCollection<>(
             ColorCollection.prefixWithColor(ColorCollection.create("")),
             ColorCollection.prefixWithColor(ColorCollection.create("")).map(name -> "waxed_" + name)
@@ -62,6 +61,13 @@ public record ColoringColorCollection<T>(ColorCollection<T> coloring, ColorColle
                 coloringPrefixes -> ColorCollection.zipMap(coloringPrefixes, ColorCollection.VALUES, coloringProvider),
                 waxedPrefixes -> ColorCollection.zipMap(waxedPrefixes, ColorCollection.VALUES, waxedProvider)
         );
+    }
+
+    @Override
+    public List<T> asList() {
+        ImmutableList.Builder<T> builder = ImmutableList.builderWithExpectedSize(32);
+        this.forEach(builder::add);
+        return builder.build();
     }
 
     public void forEach(Consumer<T> consumer) {
