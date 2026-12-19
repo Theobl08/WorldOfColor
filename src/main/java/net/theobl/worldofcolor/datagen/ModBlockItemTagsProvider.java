@@ -31,62 +31,32 @@ public class ModBlockItemTagsProvider {
 
     public void run() {
         for (DeferredHolder<Block, ? extends Block> block : ModBlocks.BLOCKS.getEntries()) {
-            if(block.get() instanceof SaplingBlock) {
-                this.tag(BlockItemTags.SAPLINGS).add(block);
-            }
-            else if(block.get() instanceof LeavesBlock) {
-                this.tag(BlockItemTags.LEAVES).add(block);
-            }
-            else if (block.get() instanceof StairBlock) {
+            if (block.get() instanceof StairBlock) {
                 if(!ModBlocks.COLORED_STAIRS.asList().contains(block)) this.tag(BlockItemTags.STAIRS).add(block);
             }
             else if (block.get() instanceof SlabBlock) {
                 if(!ModBlocks.COLORED_SLABS.asList().contains(block)) this.tag(BlockItemTags.SLABS).add(block);
             }
-            else if (block.get() instanceof WallBlock) {
-                this.tag(BlockItemTags.WALLS).add(block);
-            }
-            else if (block.get() instanceof DoorBlock && !ModBlocks.COLORED_DOORS.asList().contains(block)) {
-                this.tag(BlockItemTags.DOORS).add(block);
-            }
-            else if (block.get() instanceof TrapDoorBlock && !ModBlocks.COLORED_TRAPDOORS.asList().contains(block)) {
-                this.tag(BlockItemTags.TRAPDOORS).add(block);
-            }
-            else if (block.get() instanceof StandingSignBlock) {
-                this.tag(BlockItemTags.SIGNS).add(block);
-            }
-            else if (block.get() instanceof CeilingHangingSignBlock) {
-                this.tag(BlockItemTags.HANGING_SIGNS).add(block);
-            }
-            else if (block.get() instanceof ShelfBlock) {
-                this.tag(BlockItemTags.WOODEN_SHELVES).add(block);
-            }
-            else if (block.get() instanceof SlimeBlock) {
-                this.tag(Tags.BlockItems.STORAGE_BLOCKS_SLIME).add(block);
-            }
-            else if (block.get() instanceof IronBarsBlock && !block.getId().getPath().contains("glass")) {
-                this.tag(BlockItemTags.BARS).add(block);
-            }
-            else if (block.get() instanceof ChainBlock) {
-                this.tag(BlockItemTags.CHAINS).add(block);
-            }
-            else if (block.get() instanceof LanternBlock) {
-                this.tag(BlockItemTags.LANTERNS).add(block);
-            }
-            else if(block.get() instanceof LightningRodBlock) {
-                this.tag(BlockItemTags.LIGHTNING_RODS).add(block);
-            }
-            else if(block.get() instanceof CopperChestBlock) {
-                this.tag(BlockItemTags.COPPER_CHESTS).add(block);
-            }
-            else if(block.get() instanceof CopperGolemStatueBlock) {
-                this.tag(BlockItemTags.COPPER_GOLEM_STATUES).add(block);
-            }
-            else if(block.get() instanceof FlowerBlock) {
+            if(block.get() instanceof FlowerBlock) {
                 this.tag(BlockItemTags.SMALL_FLOWERS).add(block);
                 this.tag(BlockItemTags.BEE_FOOD).add(block);
             }
         }
+        this.tag(BlockItemTags.SAPLINGS).addAll(ModBlocks.COLORED_SAPLINGS);
+        this.tag(BlockItemTags.LEAVES).addAll(ModBlocks.COLORED_LEAVES);
+        this.tag(BlockItemTags.WALLS).addAll(ModBlocks.COLORED_BRICK_WALLS);
+        this.tag(BlockItemTags.DOORS).addAll(ModBlocks.COLORED_COPPER_DOORS);
+        this.tag(BlockItemTags.TRAPDOORS).addAll(ModBlocks.COLORED_COPPER_TRAPDOORS);
+        this.tag(BlockItemTags.SIGNS).addAll(ModBlocks.COLORED_SIGNS);
+        this.tag(BlockItemTags.HANGING_SIGNS).addAll(ModBlocks.COLORED_HANGING_SIGNS);
+        this.tag(BlockItemTags.WOODEN_SHELVES).addAll(ModBlocks.COLORED_SHELVES);
+        this.tag(Tags.BlockItems.STORAGE_BLOCKS_SLIME).addAll(ModBlocks.COLORED_SLIME_BLOCKS);
+        this.tag(BlockItemTags.BARS).addAll(ModBlocks.COLORED_COPPER_BARS);
+        this.tag(BlockItemTags.CHAINS).addAll(ModBlocks.COLORED_COPPER_CHAINS);
+        this.tag(BlockItemTags.LANTERNS).addAll(ModBlocks.COLORED_COPPER_LANTERNS);
+        this.tag(BlockItemTags.LIGHTNING_RODS).addAll(ModBlocks.COLORED_LIGHTNING_RODS);
+        this.tag(BlockItemTags.COPPER_CHESTS).addAll(ModBlocks.COLORED_COPPER_CHESTS);
+        this.tag(BlockItemTags.COPPER_GOLEM_STATUES).addAll(ModBlocks.COLORED_COPPER_GOLEM_STATUES);
         this.tag(BlockItemTags.WOOL).addAll(ModBlocks.CLASSIC_WOOLS).add(ModBlocks.RGB_WOOL).add(ModBlocks.MISSINGNO_WOOL);
         this.tag(BlockItemTags.WOOL_STAIRS).addAll(ModBlocks.CLASSIC_WOOL_STAIRS).add(ModBlocks.RGB_WOOL_STAIRS).add(ModBlocks.MISSINGNO_WOOL_STAIRS);
         this.tag(BlockItemTags.WOOL_SLABS).addAll(ModBlocks.CLASSIC_WOOL_SLABS).add(ModBlocks.RGB_WOOL_SLAB).add(ModBlocks.MISSINGNO_WOOL_SLAB);
@@ -171,13 +141,11 @@ public class ModBlockItemTagsProvider {
         }
 
         public final IntrinsicHolderCombinedAppender add(DeferredHolder<?, ?>... ids) {
-            this.addAll(Arrays.stream(ids));
-            return this;
+            return this.addAll(Arrays.stream(ids));
         }
 
         public <H extends DeferredHolder<?, ?>> IntrinsicHolderCombinedAppender addAll(Collection<H> ids) {
-            this.addAll(ids.stream());
-            return this;
+            return this.addAll(ids.stream());
         }
 
         public <H extends DeferredHolder<?, ?>> IntrinsicHolderCombinedAppender addAll(Group<H> ids) {
