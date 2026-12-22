@@ -4,9 +4,14 @@ import com.google.common.collect.ImmutableSet;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.item.component.Compostable;
 import net.minecraft.world.item.component.CookingFuel;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.properties.BedPart;
@@ -37,6 +42,7 @@ import net.theobl.worldofcolor.fluids.ModFluids;
 import net.theobl.worldofcolor.item.ModCreativeModeTabs;
 import net.theobl.worldofcolor.item.ModItems;
 import net.theobl.worldofcolor.item.crafting.ModRecipeSerializer;
+import net.theobl.worldofcolor.item.equipement.ModEquipmentAssets;
 import net.theobl.worldofcolor.sounds.ModSoundEvents;
 import net.theobl.worldofcolor.util.ModUtil;
 import org.slf4j.Logger;
@@ -142,6 +148,15 @@ public class WorldOfColor {
                     components.set(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_LOW));
                     components.set(DataComponents.COOKING_FUEL, new CookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS, ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER));
                 })));
+        event.modify(ModBlocks.MISSINGNO_CARPET, (components, context, item) -> {
+            components.set(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.BODY)
+                    .setEquipSound(SoundEvents.LLAMA_SWAG)
+                    .setAsset(ModEquipmentAssets.MISSINGNO_CARPET)
+                    .setAllowedEntities(EntityTypes.LLAMA, EntityTypes.TRADER_LLAMA)
+                    .setCanBeSheared(true)
+                    .setShearingSound(SoundEvents.LLAMA_CARPET_UNEQUIP)
+                    .build());
+        });
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call

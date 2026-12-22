@@ -25,6 +25,12 @@ public class ModEquipmentAssetProvider extends EquipmentAssetProvider {
                         .build()
         );
         output.accept(
+                ModEquipmentAssets.MISSINGNO_CARPET,
+                EquipmentClientInfo.builder()
+                        .addLayers(EquipmentClientInfo.LayerType.LLAMA_BODY, new EquipmentClientInfo.Layer(ModEquipmentAssets.MISSINGNO_CARPET.identifier()))
+                        .build()
+        );
+        output.accept(
                 ModEquipmentAssets.MISSINGNO_HARNESS,
                 EquipmentClientInfo.builder()
                         .addLayers(EquipmentClientInfo.LayerType.HAPPY_GHAST_BODY, new EquipmentClientInfo.Layer(WorldOfColor.asResource("missingno_harness")))
