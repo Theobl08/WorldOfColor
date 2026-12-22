@@ -35,6 +35,11 @@ public abstract class EquipmentLayerRendererMixin {
                     model, state, poseStack, lightCoords, overlayCoords, color, ModSpriteId.RGB_ENTITIES_MAPPER.apply(WorldOfColor.asResource("equipment/happy_ghast_body/rgb_harness")), Minecraft.getInstance().getAtlasManager(), outlineColor
             );
         }
+        else if(layerTexture.getPath().equals("textures/entity/equipment/llama_body/rgb.png")) {
+            instance.submitModel(
+                    model, state, poseStack, lightCoords, overlayCoords, color, ModSpriteId.RGB_ENTITIES_MAPPER.apply(WorldOfColor.asResource("equipment/llama_body/rgb")), Minecraft.getInstance().getAtlasManager(), outlineColor
+            );
+        }
         else {
             original.call(instance, model, state, poseStack, renderType, lightCoords, overlayCoords, color, uvMapping, outlineColor);
         }

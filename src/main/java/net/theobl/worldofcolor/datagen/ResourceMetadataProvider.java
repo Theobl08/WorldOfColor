@@ -16,6 +16,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.theobl.worldofcolor.WorldOfColor;
 import net.theobl.worldofcolor.block.ModBlocks;
 import net.theobl.worldofcolor.item.ModItems;
+import net.theobl.worldofcolor.item.equipement.ModEquipmentAssets;
 
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -89,6 +90,17 @@ public class ResourceMetadataProvider implements DataProvider {
         this.addSimpleRGB(ModItems.RGB_BUNDLE.getId().withPrefix("item/"));
         this.addSimpleRGB(ModItems.RGB_HARNESS.getId().withPrefix("item/"));
         this.addSimpleRGB(ModItems.RGB_HARNESS.getId().withPrefix("entity/equipment/happy_ghast_body/"));
+        this.textureMetadata(ModEquipmentAssets.RGB_CARPET.identifier().withPrefix("entity/equipment/llama_body/"))
+                .add(
+                        AnimationMetadataSection.TYPE,
+                        new AnimationMetadataSection(
+                                Optional.empty(),
+                                Optional.of(128),
+                                Optional.of(64),
+                                25,
+                                true
+                        )
+                );
         this.addSimpleRGB(ModItems.RGB_DYE.getId().withPrefix("item/"));
         this.addSimpleRGB(ModItems.RGB_WATER_BUCKET.getId().withPrefix("item/"));
         this.addSimpleRGB(ModBlocks.RGB_WATER.getId().withPrefix("block/").withSuffix("_overlay"));

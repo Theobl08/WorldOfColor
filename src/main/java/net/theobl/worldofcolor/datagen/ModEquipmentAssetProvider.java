@@ -19,6 +19,12 @@ public class ModEquipmentAssetProvider extends EquipmentAssetProvider {
 
     protected void registerModels(BiConsumer<ResourceKey<EquipmentAsset>, EquipmentClientInfo> output) {
         output.accept(
+                ModEquipmentAssets.RGB_CARPET,
+                EquipmentClientInfo.builder()
+                        .addLayers(EquipmentClientInfo.LayerType.LLAMA_BODY, new EquipmentClientInfo.Layer(ModEquipmentAssets.RGB_CARPET.identifier()))
+                        .build()
+        );
+        output.accept(
                 ModEquipmentAssets.RGB_HARNESS,
                 EquipmentClientInfo.builder()
                         .addLayers(EquipmentClientInfo.LayerType.HAPPY_GHAST_BODY, new EquipmentClientInfo.Layer(WorldOfColor.asResource("rgb_harness")))

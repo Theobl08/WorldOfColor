@@ -157,6 +157,15 @@ public class WorldOfColor {
                     .setShearingSound(SoundEvents.LLAMA_CARPET_UNEQUIP)
                     .build());
         });
+        event.modify(ModBlocks.RGB_CARPET, (components, _, _) ->
+                components.set(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.BODY)
+                        .setEquipSound(SoundEvents.LLAMA_SWAG)
+                        .setAsset(ModEquipmentAssets.RGB_CARPET)
+                        .setAllowedEntities(EntityTypes.LLAMA, EntityTypes.TRADER_LLAMA)
+                        .setCanBeSheared(true)
+                        .setShearingSound(SoundEvents.LLAMA_CARPET_UNEQUIP)
+                        .build())
+        );
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call

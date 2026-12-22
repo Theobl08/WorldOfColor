@@ -7,6 +7,10 @@
     {
       "type": "minecraft:single",
       "resource": "worldofcolor:entity/equipment/happy_ghast_body/rgb_harness"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "worldofcolor:entity/equipment/llama_body/rgb"
     }
   ]
 }

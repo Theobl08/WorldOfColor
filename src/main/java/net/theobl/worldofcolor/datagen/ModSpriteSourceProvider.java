@@ -23,5 +23,6 @@ public class ModSpriteSourceProvider extends SpriteSourceProvider {
         atlas(AtlasIds.BANNER_PATTERNS).addSource(new SingleFile(WorldOfColor.asResource("entity/banner/rgb")));
         atlas(ModSpriteId.RGB_SHEET_ID).addSource(new SingleFile(WorldOfColor.asResource("entity/cushion/rgb_cushion")));
         atlas(ModSpriteId.RGB_SHEET_ID).addSource(new SingleFile(WorldOfColor.asResource("entity/equipment/happy_ghast_body/rgb_harness")));
+        atlas(ModSpriteId.RGB_SHEET_ID).addSource(new SingleFile(WorldOfColor.asResource("entity/equipment/llama_body/rgb")));
     }
 }
