@@ -5,6 +5,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.CauldronBlock;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluid;
@@ -33,15 +34,15 @@ public class ColoredCauldronBlock extends CauldronBlock implements ColoredBlock 
     @Override
     protected void receiveStalactiteDrip(BlockState state, Level level, BlockPos pos, Fluid fluid) {
         if (fluid == Fluids.WATER) {
-            BlockState blockstate = ModBlocks.COLORED_WATER_CAULDRONS.pick(this.color).get().defaultBlockState();
-            level.setBlockAndUpdate(pos, blockstate);
-            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(blockstate));
-            level.levelEvent(1047, pos, 0);
+            BlockState newState = ModBlocks.COLORED_WATER_CAULDRONS.pick(this.color).get().defaultBlockState();
+            level.setBlockAndUpdate(pos, newState);
+            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(newState));
+            level.levelEvent(LevelEvent.SOUND_DRIP_WATER_INTO_CAULDRON, pos, 0);
         } else if (fluid == Fluids.LAVA) {
-            BlockState blockstate1 = ModBlocks.COLORED_LAVA_CAULDRONS.pick(this.color).get().defaultBlockState();
-            level.setBlockAndUpdate(pos, blockstate1);
-            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(blockstate1));
-            level.levelEvent(1046, pos, 0);
+            BlockState newState = ModBlocks.COLORED_LAVA_CAULDRONS.pick(this.color).get().defaultBlockState();
+            level.setBlockAndUpdate(pos, newState);
+            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(newState));
+            level.levelEvent(LevelEvent.SOUND_DRIP_LAVA_INTO_CAULDRON, pos, 0);
         }
     }
 
